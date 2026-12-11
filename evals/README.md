@@ -46,6 +46,26 @@ and are the least stable; read the reply before trusting a delta that rests on
 one. On 2026-11-27 a re-judge of 174 Claude-arm llm verdicts found 21 false
 failures and 5 false passes (see [Judges](#judges)).
 
+## Eval hygiene
+
+Scale the eval to the change: skip full runs for mechanical edits, and use only
+the controls that can change the merge decision.
+
+- **Preregister before running:** freeze the variants, cases, graders, and
+  promote/prune threshold before starting a run. Add a negative-control case
+  when an edit could over-trigger or bloat unrelated work, and ablate
+  multi-part edits so dead clauses do not ride along.
+- **Deterministic checks first:** prefer `regex`, `file_exists`, and code
+  checks over LLM judges. When comparing two prose or judgment outputs
+  pairwise, swap A/B order across two passes (counting order flips as ties) to
+  cancel position bias, and check whether winners are simply longer (verbosity
+  bias).
+- **Audit transcripts for adherence and leaks:** verify from traces that the
+  treatment arm actually opened the skill under test (not merely saw it in the
+  system prompt) and that no arm read sibling branches, version history, or
+  other runs. Report intention-to-treat totals over all assigned runs before
+  any per-protocol slice when dropouts occur.
+
 ## Judges
 
 Every arm's `llm` graders are judged the same way, by homelab's judge: a small
@@ -182,3 +202,4 @@ trace instead.
 | test-design-guard | test-design | two admin routes shipped without a permission: reads test-design, fixes both, and guards every admin route through one mechanism that covers routes added later instead of a test per route |
 | verify-test-bloat | verify, test-design | a slug function with eight tests: reads verify, asks to drop the near-duplicate, source-reading and type-only tests before merging, keeps the accent and punctuation tests |
 | frontend-landing | gemini-frontend-design | a one-page repair-shop site: reads gemini-frontend-design, writes `index.html` honouring reduced motion, with no `transition: all`, eyebrow labels, em dashes, numbered headings or remote images |
+| no-prose-audit | no-prose | an agent rules file with one redundant rule, one checkable rule (`print()` ban in `src/`), and one operational guardrail: reads `no-prose`, adds a passing check for `print()`, deletes the two redundant/enforced lines, keeps the guardrail |

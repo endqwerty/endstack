@@ -32,17 +32,17 @@ opt-out. Reviewing and checking safety are tasks, however short.
 - Adding, keeping, moving or deleting a test, a bug fix with a cheap local
   test, or a failing or regression test asked for: `test-design`.
 - Writing code: no comments, except license headers, public API docs, formatter
-  or style-only lint directives, and one line naming a constraint from something
-  you can't change; reasoning goes in the commit or PR. Cleaning up existing
-  ones: `no-comments`.
+  or style-only lint directives, and one line naming a constraint you can't
+  change; reasoning goes in the commit or PR. Cleaning up existing ones:
+  `no-comments`.
 - Contested design ("tear this apart"): `interrogate`. Competing attempts at
   one artifact: `arena`.
 - A timing or performance number to report, compare or limit:
   `benchmark-checklist`.
 - Long, unattended or multi-phase work: `show-me-your-work`. A loop on one goal
   (retries, fix and rerun, hill climbs, review rounds): `loop-judge` from round three.
-- Corrected, a mistake recurs, or adding a rule to agent instructions:
-  `correct`.
+- Corrected, a mistake recurs, or adding an agent rule: `correct`. Audit/prune
+  agent prose into checks: `no-prose`.
 - Asked to prove or model-check a race, invariant or rare case, or code
   changed under a formal check since its sync commit: `formal-verification`.
 - State diagrams: `statechart` from a checked model or to show a bug as a path;
