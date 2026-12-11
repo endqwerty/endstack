@@ -1,5 +1,14 @@
 # Change log
 
+## 2026-12-10 — Port `no-prose` and add eval hygiene controls
+
+- Ported `no-prose` from upstream `pstack@aa9d1df` (`skills/no-prose/`,
+  `docs/import-notes/no-prose.md`), routed it in `ROUTING.md`, and added
+  standing eval `evals/no-prose-audit/`.
+- Added eval hygiene controls (preregistration, negative-control cases,
+  swapped-order pairwise judging with verbosity-bias checks, and transcript
+  adherence/contamination audits) to `evals/README.md`.
+
 ## 2026-12-10 — Single fresh adversary by default in interrogate
 
 - `interrogate` now defaults to one fresh adversary on the author's own

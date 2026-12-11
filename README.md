@@ -5,7 +5,7 @@
 Daniel Yang's agent stack: skills for Claude Code and Codex (through T3 Code),
 distilled from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
-**State: five core delivery skills plus 23 role skills.** Build, babysit, ship,
+**State: five core delivery skills plus 24 role skills.** Build, babysit, ship,
 autopilot-full and verify keep implementation, readiness and merge authority
 separate. Start with the [command cookbook](docs/cookbook.md) for the full
 catalog, copyable prompts, outputs and stopping points. Distribution uses a
@@ -28,7 +28,7 @@ carry no tool, model or harness names; see the [skills table](#skills) and
 | Delivery (core, about 2 KB each) | build, babysit, ship, autopilot-full, verify |
 | Explain and think | architect, how, why, correct, ketchup, sharpen |
 | Review and process | interrogate, blast-radius, loop-judge, arena, swarm, orchestrate, show-me-your-work, benchmark-checklist, pr-watch, bro |
-| Writing and code | technical-writing, unslop, no-comments, typescript-best-practices, test-design, formal-verification |
+| Writing and code | technical-writing, unslop, no-comments, no-prose, typescript-best-practices, test-design, formal-verification |
 | Principles | principles (index; each principle is a reference read on demand) |
 
 The role skills are explicit-invocation (`/test-design`, `/arena`, ...), as in
@@ -67,7 +67,7 @@ in its `AGENTS.md`.
 
 ## Install
 
-Only `skills/` is installable (28 skills); the EGM plugin installs separately
+Only `skills/` is installable (29 skills); the EGM plugin installs separately
 ([Dependencies](#dependencies)). Add `-s build -s verify ...` to take a subset.
 
 **With npx** (any machine; installs to Claude Code, Codex, Kiro and other agents):
