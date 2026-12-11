@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-12-10 — Single fresh adversary by default in interrogate
+
+- `interrogate` now defaults to one fresh adversary on the author's own
+  provider instead of stacking two identical adversaries. Parallel adversaries
+  are used only when a large scope splits cleanly by disjoint area or attack
+  surface, matching `blast-radius`.
+
 ## 2026-11-28 — No flaky tests
 
 - `test-design` keeps a test only when it passes repeated runs; a failure there
