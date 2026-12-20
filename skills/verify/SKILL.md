@@ -20,8 +20,9 @@ Both roles read the whole diff, delegated work too, and the
    catching them again. Decline nits without edits or another round.
    Deliver only with every required check and safety fact proven on this
    revision, a fresh pass or valid exemption, no blocker or should open.
-6. Open after two rounds: stop and rethink the approach or scope.
-   At most two more; still open, stop delivery, report both sides.
+6. From round three, call the `loop-judge` skill on the round log before
+   another fix or re-review. At most four rounds total; still open, stop
+   delivery and report both sides.
 
 ## Verifier
 
