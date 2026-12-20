@@ -1,5 +1,36 @@
 # Change log
 
+## 2026-12-20 — PDD proof gates, pre-code adversarial alignment, skill handoffs, and merge authority
+
+- `formal-verification` and its `create.md`, `maintain.md`, and `report.md`
+  references adopt Proof-Driven Development proof gates: a deterministic trust
+  gate that fails on unapproved solver escape hatches (`admit`, `sorry`,
+  `assume`, `axiom`, external-body wrappers missing a `TRUSTED:` reason) paired
+  with runtime boundary tests via `test-design`, reachability plus per-clause
+  mutation checks, a fresh read-only spec-versus-intent attack pass, and
+  standard check-suite or sync-commit drift wiring. Added standing eval
+  `evals/formal-verification-pdd/`.
+- `skills/build/references/design.md` checks for existing design docs and
+  project-local formal verification checks during Ground, assigns domain
+  invariants to proof tiers (types, formal verification, property or stateful
+  model tests, examples), requires a fresh pre-code adversarial or
+  `blast-radius` check on one-way doors and cross-module plans without a design
+  doc, and aligns `Detailed Implementation Plan` and *Critical User Journeys*
+  headings with `egm-draft` and `egm-review` while keeping
+  `docs/design/<short-name>.md`. `skills/verify/references/review-rubric.md`
+  accepts *Critical User Journeys* and checks covered formal verification and
+  trust-gate runs.
+- `skills/test-design/SKILL.md` routes bug fixes that alter a data shape, state
+  transition, retry path, or one-way door through `build/references/design.md`.
+  `skills/verify/SKILL.md` and `skills/babysit/SKILL.md` call `loop-judge` from
+  round three of repeating review or failing-check loops. Added standing eval
+  `evals/babysit-loop/`.
+- Reconciled per-repository merge authority across `AGENTS.md`,
+  `docs/cookbook.md`, and `DISTILL.md` (`endstack` grants agents full merge
+  authority under checks and a passing current-head `verify` verdict, while
+  other repositories set their own merge rules), and brought `DISTILL.md` up to
+  the 29-skill catalog.
+
 ## 2026-12-10 — Port `no-prose` and add eval hygiene controls
 
 - Ported `no-prose` from upstream `pstack@aa9d1df` (`skills/no-prose/`,

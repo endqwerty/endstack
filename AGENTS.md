@@ -64,14 +64,16 @@ Evidence and limits: [docs/routing.md](docs/routing.md).
 
 ## Delivery
 
-This repository grants agents merge authority. Work on the T3 branch in your
-worktree, follow [build](skills/build/SKILL.md) through a checked,
-independently verified PR, then merge it yourself with
-`gh pr merge --merge --match-head-commit <verified sha>`. When the merge
-changes an installed skill or `ROUTING.md`, update homelab's pin and copies as
-described under Routing. Do not arm auto-merge or push directly to `main`.
-Opening a PR does not start a watcher; use [babysit](skills/babysit/SKILL.md)
-when requested.
+Merge authority is set per repository in its own `AGENTS.md`. This repository
+grants agents full merge authority: work on the T3 branch in your worktree,
+follow [build](skills/build/SKILL.md) through a checked, independently verified
+PR, then merge it yourself with
+`gh pr merge --merge --match-head-commit <verified sha>`. Other repositories
+keep their own merge rules (review-first unless their `AGENTS.md` or Daniel
+explicitly grants landing). When the merge changes an installed skill or
+`ROUTING.md`, update homelab's pin and copies as described under Routing. Do
+not arm auto-merge or push directly to `main`. Opening a PR does not start a
+watcher; use [babysit](skills/babysit/SKILL.md) when requested.
 
 EGM runs unattended in this repository: where an EGM skill halts for a command
 or approval, give the next one yourself and resolve its findings yourself.

@@ -15,7 +15,7 @@ repository names in its `AGENTS.md`. Background and the merge-policy design:
 | `autopilot-full` | autopilot-full | Compose build, babysit and ship for a bounded queue with explicit merge authority. |
 | `verify` | principle-prove-it-works, interrogate (single reviewer), blast-radius | An independent read-only verifier on the author's own provider, answers each check pass / issues / not checked and tries to break the change; tied to the head it judged. |
 | PR brief (inside `build`, not another skill) | opening-a-pr, technical-writing, unslop | Short, standalone why, what, approach, checks, deciding evidence and reviewer. |
-| `repro-first` (not built: `tdd` and the fix-root-causes principle cover it) | bug-fix, tdd, fix-root-causes | Reproduce before fixing; a failing check first. |
+| `repro-first` (not built: `test-design` and the fix-root-causes principle cover it) | bug-fix, tdd, fix-root-causes | Reproduce before fixing; a failing check first. |
 
 Daniel's existing homelab skills (`use-budget`, `trmnl-screens`) stay
 where they are.
@@ -62,8 +62,10 @@ authorized, not justified by invented repeated failures. The twice-failure rule
 still governs speculative additions. Crosspoint-reader #28 merged under its
 project's rules; it is not evidence of an unauthorized merge.
 
-The five new core skills join `verify`. Endstack's own delivery becomes
-review-first; Daniel merges unless he explicitly delegates identified landing.
+The five new core skills join `verify`. Endstack started review-first here and
+later granted agents full repository merge authority in [AGENTS.md](AGENTS.md)
+under a passing current-head `verify` verdict; merge authority across other
+repositories stays per-repository in each project's `AGENTS.md`.
 See the [cookbook](docs/cookbook.md) for prompts, boundaries and pstack sources,
 and [acceptance checks](docs/delivery-checks.md) for evidence and limitations.
 The [old preparation](docs/hand-off-preparation.md) is historical, not policy.
@@ -248,9 +250,26 @@ hand-run dry run. [Record and baseline](docs/skill-evals.md).
 
 ### Own skills cleaned up (2026-11-20)
 
-Catalog 35 to 28 skills; routing, delivery and the other endstack-written
+Catalog 35 to 28 skills (`tdd` folded into `test-design`, `reflect` into
+`correct`, `figure-it-out` into `show-me-your-work`, `teach` into `how`,
+`ketchup-video` into `ketchup`, and the formal create/maintain skills into
+`formal-verification`, alongside ported `no-comments` and
+`benchmark-checklist`); routing, delivery and the other endstack-written
 skills lose duplicated and unmeasured rules.
 [Record, audits and dry runs](docs/clean-own-skills.md).
+
+### Property testing, flakes, `no-prose`, and PDD proof gates (2026-11-24 to 2026-12-20)
+
+`test-design` added stateless property-based and stateful model-based testing
+(2026-11-24) and repeated-run flake checks (2026-11-28). `no-prose` was ported
+from upstream `pstack@aa9d1df` and `interrogate` defaulted to one fresh
+adversary (2026-12-10), bringing the catalog to 29 skills (5 core, 24 role).
+On 2026-12-20, `formal-verification` adopted Proof-Driven Development proof
+gates (deterministic trust-gate ledger and boundary tests, reachability and
+per-clause mutation checks, fresh spec-versus-intent attacks, and standard
+check-suite wiring); `build`'s design reference aligned proof tiers, pre-code
+adversarial checks for one-way doors, and EGM headings; and `test-design`,
+`verify`, and `babysit` closed their design and `loop-judge` handoffs.
 
 ### Upstream review at 0b46ec3 (2026-11-20)
 
@@ -308,8 +327,10 @@ measurements. Distribution and the pointer-only global rule have landed.
    against real pull requests on this machine (delivery-dry-runs.md); watching a
    pull request, Codex on a pull-request host and another machine are still
    untested. Keep those limits separate from earlier simulations.
-3. Which other repositories should adopt review-first versus explicitly
-   authorized full delivery? Do not migrate them as a side effect of this work.
+3. Merge authority is set per repository in its `AGENTS.md`: `endstack` grants
+   agents full merge authority under `verify`, while other repositories choose
+   review-first or full merge authority deliberately. Do not migrate another
+   repository as a side effect of endstack work.
 4. Public or private repository. Private now; MIT allows either.
 
 ## Order

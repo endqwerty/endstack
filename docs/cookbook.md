@@ -137,8 +137,10 @@ For a dependent queue you land yourself, build each item on its parent's
 branch. Choose autopilot-full only when you deliberately delegate landing.
 (autopilot-stack, which built such a chain, was dropped on 2026-10-23 as unused.)
 “Keep going”, unused allowance and ownership do not silently switch modes.
-This repository now uses review-first delivery; other repositories retain their
-own rules until deliberately migrated. Nothing here changes global rules.
+Merge authority is set per repository in its `AGENTS.md`. `endstack` grants
+agents full merge authority once required checks and an independent
+current-head verdict pass, while review-first repositories stop at build or
+babysit until you merge or invoke ship. Nothing here changes global rules.
 
 ## Where the split came from
 
