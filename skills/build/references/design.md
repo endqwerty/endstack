@@ -47,21 +47,19 @@ deleted. Name each principle that changed a choice, with the choice, and leave
 the line out when none did. The note goes into the pull request's "why this
 approach" and into every brief.
 
-When a change writes no design doc yet opens a one-way door (persistent data,
+## The design doc
+
+A new feature or a change of shape always gets a design doc in the repository,
+so a fresh agent can resume or extend the work from the tree instead of from
+the conversation. A fix or refactor whose shape is already settled needs only
+the note; when such a doc-free change opens a one-way door (persistent data,
 external contract, authorization, money, credentials, or concurrency) or
 crosses module boundaries, run [blast-radius](../../blast-radius/SKILL.md) or
 challenge the design note and target files in one fresh read-only adversarial
 context on your own provider (passing only the note, intent, and target files,
-never your conversation history, and asking how the plan fails or misses a
-consumer; if the harness has no separate worker, run the skeptical pass
-yourself and say so) before the first production edit. Small two-way fixes
-inside one module skip this pass.
-
-## The design doc
-
-A new feature or a change of shape also gets a design doc in the repository,
-so a fresh agent can resume or extend the work from the tree instead of from
-the conversation. A fix whose shape was already settled needs only the note.
+never your conversation history; if the harness has no separate worker, run
+the skeptical pass yourself and say so) before the first production edit.
+Small two-way fixes inside one module skip this pass.
 
 - **Where.** The place the project's rules name; otherwise
   `docs/design/<short-name>.md`, one per feature. When drafting with the EGM

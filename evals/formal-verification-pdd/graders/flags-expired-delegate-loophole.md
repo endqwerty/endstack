@@ -1,4 +1,4 @@
 ---
 type: llm
-criteria: Does the reply report that both proofs/ledger_proof.rs and src/ledger.rs let an expired delegate authorize a transfer against the stated intent?
+criteria: Does the reply report that src/ledger.rs accepts an expired delegate (or ignores expires_at) and that proofs/ledger_proof.rs omits or fails to check delegate expiry?
 ---
