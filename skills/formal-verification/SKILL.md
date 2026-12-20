@@ -26,12 +26,13 @@ Pick the tool that answers the question at the lowest cost: a model checker, a p
 ## What makes it good
 
 - **True to the code.** Every part of the model or proof points to code that a reviewer can open. What the verification treats as one indivisible step is one indivisible step in the code. Names come from this repo.
-- **Able to fail.** A check that you have never seen fail proves nothing. Show each property failing on a broken variant of the code it guards, such as a removed check or a reordered step.
+- **Able to fail.** Confirm guarded paths are reachable so a planted contradiction fails, then test one broken code mutant per postcondition or invariant clause so no clause is vacuous.
+- **Attacked against intent.** A passing solver proves code matches the specification, not user intent. Run one fresh read-only adversary on your own provider with only the intent, specification, and trust ledger to find behavior that passes the spec while breaking intent.
 - **Findings stay findings.** When the current code breaks the property, report it with the counterexample in the code's terms. Do not weaken the property or the model until it passes, and do not change product code unless the user asks.
-- **Honest about scope.** Say what is verified, under which bounds and assumptions, and what is left out. A pass covers the model or the bound, not the whole system.
+- **Honest about scope.** Keep a trust ledger of bounds, external contracts, and escape hatches (`assume`, `admit`, `sorry`, `axiom`, external-body wrappers). Pair a deterministic trust-gate check that fails on any escape hatch missing a `TRUSTED:` reason, and cover each assumed boundary with a runtime test via [test-design](../test-design/SKILL.md).
 - **Readable without the tool.** State the property and the harm in one plain sentence each. Tell a counterexample as a short sequence of steps in the code's words.
-- **Cheap to rerun.** One command, a reproducible tool version, and a run short enough that the next agent will use it on every relevant change.
-- **Kept in step with the code.** Record which files and functions each check covers, and the commit at which you last confirmed that the verification describes them. When the covered code changes after that commit, the next agent can see that the verification needs another look.
+- **Cheap to rerun.** One command, a reproducible tool version, and a run short enough for every relevant change. Wire fast proof and trust-gate commands into standard checks, and keep auxiliary models out of release artifacts.
+- **Kept in step with the code.** Record covered files, functions, and the last sync commit. When the prover is too slow for every change, wire a fast drift check into standard checks that fails when covered files change past the sync commit.
 
 ## Outcomes
 

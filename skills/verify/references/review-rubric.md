@@ -4,9 +4,13 @@ Give the reviewer the requirements, relevant project rules, full diff, base
 and head, check commands and results. Let it inspect surrounding code,
 callers, stored data and imports. Exclude the author's conversation,
 reasoning and desired verdict.
-When the change has a design doc, its *Behaviour* scenarios are requirements:
-each one the change adds or edits has its named check run on this revision,
-and behaviour the diff changes has its scenarios updated in the same diff.
+When the change has a design doc, its *Behaviour* (or *Critical User Journeys*)
+scenarios are requirements: each one the change adds or edits has its named
+check run on this revision, and behaviour the diff changes has its scenarios
+updated in the same diff. When the diff touches code covered by a project-local
+formal verification check, verify that the formal check and its trust gate ran
+and passed on this revision and that its coverage record and sync commit match
+the new code; unrun or stale formal coverage goes under not checked.
 
 Fix failures of required deterministic checks before review; if one cannot
 run, record that gap. A requested review can investigate the gap, but cannot

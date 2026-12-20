@@ -4,7 +4,9 @@ Tell the user, for each check:
 
 - the outcome, and the commits that you read;
 - what changed in the verification and why, with a short reason for each change: the code changed shape, or the promise changed on purpose (with the evidence);
-- the rerun result, and the break that you used to show the updated check can still fail;
+- the rerun result, the reachability check, and the per-clause mutants used to show each clause can still fail;
+- the trust-gate result, listing every trusted assumption, escape hatch, and paired runtime boundary check;
+- the fresh spec-versus-intent attack result when a specification or promise changed;
 - each bug, in plain words: the counterexample as steps in the code's words, the harm, and the commit that introduced it;
 - what the verification still does not cover, including new code that it should cover and does not.
 
