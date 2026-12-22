@@ -13,7 +13,7 @@ import argparse
 import re
 import sys
 
-MAX_WORDS = 30
+MAX_WORDS, MAX_STEP_WORDS = 25, 20
 FILLER = {"in order to": "to", "due to the fact that": "because", "at this point in time": "now",
           "it is important to note that": "", "it's worth noting that": "", "it is worth noting that": ""}
 RULES = [
@@ -31,12 +31,12 @@ RULES = [
 ]
 DOC_RULES = [
     (r";", "semicolon", "split the sentence"),
-    (r"\b(?:e\.g\.|i\.e\.|etc\b\.?|viz\.)", "Latin abbreviation", "write 'for example' or 'that is', or finish the list"),
+    (r"\b(?:e\.g\.|i\.e\.|(?<!/)etc\b\.?|viz\.)", "Latin abbreviation", "write 'for example' or 'that is', or finish the list"),
     (r"\w\(e?s\)", "'(s)'", "use the plural"),
-    (r"\band/or\b", "slash", "say 'or', or 'X, Y or both'"),
+    (r"(?<![\w/.~@-])[a-z]+/[a-z]+(?![\w/-]|\.\w)", "slash", "say 'or' or 'and', and put a path in code font"),
     (r"\bplease\b", "please", "give the instruction"),
 ]
-STEP_RULE = (r"\b(?:simply|easily|quickly|just)\b", "minimizer in a step", "delete it")
+STEP_RULE = (r"\b(?:simply|easy|easily|quickly|just)\b", "minimizer in a step", "delete it")
 STEP = re.compile(r"\s*\d+[.)]\s")
 ITEM = re.compile(r"\s*(?:[-*+]|\d+[.)])\s+")
 
@@ -45,10 +45,17 @@ def blank(match):
     return re.sub(r"[^\n]", " ", match.group(0))
 
 
+def indented_code(match):
+    """Blank an indented block, unless it continues a list item."""
+    before = [line for line in match.string[:match.start()].split("\n") if line.strip()]
+    return match[0] if before and (ITEM.match(before[-1]) or before[-1][0] in " \t") else blank(match)
+
+
 def prose(text):
     """`text` with everything that is not the writer's prose replaced by spaces, offsets kept."""
     text = re.sub(r"\A---\n.*?\n---(?=\n|\Z)", blank, text, flags=re.S)
     text = re.sub(r"^([ \t>]*)(`{3,}|~{3,})[^\n]*\n.*?(?:^[ \t>]*\2[`~]*[ \t]*$|\Z)", blank, text, flags=re.S | re.M)
+    text = re.sub(r"(?:\A|(?<=\n\n))(?:(?: {4}|\t)(?!\s*(?:[-*+]|\d+[.)])\s)[^\n]*(?:\n|\Z))+", indented_code, text)
     text = re.sub(r"<!--.*?-->", blank, text, flags=re.S)
     text = re.sub(r"(`+)(?!`)(?:(?!\n\s*\n).)+?(?<!`)\1(?!`)", lambda m: re.sub(r"[^\n]", "x", m[0]), text, flags=re.S)
     text = re.sub(r"(?<=\])\([^)\n]*\)|<[^>\n]+>|https?://\S+|&#?\w+;", blank, text)
@@ -111,8 +118,9 @@ def check(text, doc=False):
             offset += len(line) + 1
         for at, sentence in sentences(clean):
             words = len(re.findall(r"[^\s*_\[\]()]*\w[^\s]*", ITEM.sub("", sentence)))
-            if words > MAX_WORDS:
-                add(at, f"sentence of {words} words: {' '.join(sentence.split()[:6])!r}...; split it (limit {MAX_WORDS})")
+            limit = MAX_STEP_WORDS if STEP.match(sentence) else MAX_WORDS
+            if words > limit:
+                add(at, f"sentence of {words} words: {' '.join(sentence.split()[:6])!r}...; split it (limit {limit})")
     return sorted(found)
 
 

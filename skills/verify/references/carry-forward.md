@@ -3,7 +3,7 @@
 A verdict covers a patch: the change's diff against its base, not its
 revision. Judge by patch.
 
-At each verdict, keep the record [patch_id.py](../scripts/patch_id.py) prints
+At each verdict, keep the record [same_patch.py](../scripts/same_patch.py) prints
 for the base and head. Before relying on that verdict later, the author runs it
 again with `--was` and that record. Exit 0 means the same patch, 1 a changed
 one with its files listed. Nothing else carries a verdict.

@@ -26,7 +26,7 @@ Own readiness of the requested pull request; the user owns the merge decision.
   verdict after revisions. Ready means a current independent verdict or valid
   exemption, no unresolved blocker, and
   [ready_pr.py](../ship/scripts/ready_pr.py) exiting 0 for the revision it
-  covers. Where that cannot run, check its `--help` list by hand.
+  covers, with `--allow-behind`. Where that cannot run, check its `--help` list by hand.
 
 Report readiness, fixes, declined findings with reasons, and remaining gates.
 Never merge, arm automatic merging, close the pull request or write to the

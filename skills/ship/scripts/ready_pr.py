@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Decide whether a GitHub pull request may land. Read-only.
 
-    ready_pr.py <url | owner/repo#N | N> --head <sha> [--base-checked <sha>]
+    ready_pr.py <url | owner/repo#N | N> --head <sha> [--base-checked <sha>] [--allow-behind] [--no-checks]
 
 --head is the revision the independent verdict covers. The pull request is ready when:
   - it is open, not a draft, and its head is still --head
-  - the host reports it mergeable, with no review outstanding or changes requested
-  - every required check passed; with no check marked required, every check passed
-  - every review thread is resolved, or its last comment is the author's or yours
-  - the base has not changed a file the pull request touches since it branched; pass
-    --base-checked <base sha> after running the checks on the two combined
+  - the host reports it mergeable and does not block the merge, with no review
+    outstanding or changes requested
+  - every required check passed; with no check marked required, every reported check
+    passed. No reported check is a gap unless --no-checks says the project has none
+  - every review thread is resolved, or ends in a reply by its author or you
+  - the base has no commit the head lacks. After running the checks on the two combined,
+    pass --base-checked <base sha>. --allow-behind, for readiness rather than landing,
+    accepts base commits that touch none of the pull request's files
 
 It never reads the verdict, or judges plain comments and review bodies: it counts those
-for you to read. Anything it cannot read in full is a gap, never a pass.
+for you to read. Anything it cannot read in full is a gap, never a pass. One limit: where
+no check is marked required, it cannot know of a check that has yet to report.
 
 Exit 0 ready, 1 a gap to fix or report, 4 only waiting (checks or mergeability), 2 cannot tell.
 """
@@ -23,13 +27,14 @@ import subprocess
 import sys
 
 PASSED = {"SUCCESS", "NEUTRAL", "SKIPPED"}
+ALLOWS_MERGE = {"CLEAN", "HAS_HOOKS", "UNSTABLE"}  # UNSTABLE: only checks that are not required are unfinished or failed
 READY, GAP, CANNOT_TELL, WAITING = 0, 1, 2, 4
 COMPARE_FILE_LIMIT = 300  # the host lists at most this many files per comparison
 QUERY = """query($owner:String!,$repo:String!,$n:Int!){viewer{login} repository(owner:$owner,name:$repo){
-pullRequest(number:$n){url state isDraft headRefOid mergeable reviewDecision author{login}
+pullRequest(number:$n){url state isDraft headRefOid mergeable mergeStateStatus reviewDecision author{login}
 comments{totalCount} reviews(first:100){totalCount nodes{body}}
 baseRef{target{oid}}
-reviewThreads(first:100){pageInfo{hasNextPage} nodes{isResolved path comments(last:1){nodes{author{login} url}}}}
+reviewThreads(first:100){pageInfo{hasNextPage} nodes{isResolved path comments(last:1){totalCount nodes{author{login} url}}}}
 commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100){pageInfo{hasNextPage} nodes{__typename
 ... on CheckRun{name status conclusion isRequired(pullRequestNumber:$n)}
 ... on StatusContext{context state isRequired(pullRequestNumber:$n)}}}}}}}}}}"""
@@ -83,12 +88,12 @@ def fetch(ref, run=gh):
 
 
 def touched(comparison):
-    files = comparison.get("files") or []
+    files = comparison["files"]
     return {name for f in files for name in (f["filename"], f.get("previous_filename")) if name}, \
         len(files) >= COMPARE_FILE_LIMIT
 
 
-def judge(pr, viewer, moved, own, head, base_checked=None):
+def judge(pr, viewer, moved, own, head, base_checked=None, allow_behind=False, no_checks=False):
     """(gaps, waits, notes)"""
     if pr["state"] != "OPEN":
         return [f"it is {pr['state'].lower()}, not open"], [], []
@@ -126,28 +131,43 @@ def judge(pr, viewer, moved, own, head, base_checked=None):
         else:
             waits.append(f"check {name} is still running")
     if not contexts["nodes"]:
-        notes.append("the host reports no checks; the project's own checks are yours to run")
+        if no_checks:
+            notes.append("no checks reported; the project's own checks are yours to run")
+        else:
+            gaps.append("no check has reported; wait for them, or pass --no-checks if the project has none")
 
     if pr["reviewThreads"]["pageInfo"]["hasNextPage"]:
         gaps.append("it has over 100 review threads, more than this reads; check them by hand")
     mine = {viewer, (pr["author"] or {}).get("login")} - {None}
     for t in pr["reviewThreads"]["nodes"]:
         last = (t["comments"]["nodes"] or [{}])[-1]
-        if not t["isResolved"] and (last.get("author") or {}).get("login") not in mine:
+        replied = t["comments"]["totalCount"] > 1 and (last.get("author") or {}).get("login") in mine
+        if not t["isResolved"] and not replied:
             gaps.append(f"unanswered review thread on {t['path']}: {last.get('url')}; fix it or reply with the reason")
     bodies = sum(1 for r in pr["reviews"]["nodes"] if r["body"].strip())
     if pr["comments"]["totalCount"] or bodies or pr["reviews"]["totalCount"] > 100:
         notes.append(f"read these yourself: {pr['comments']['totalCount']} comments, {bodies} review bodies")
 
     base = pr["baseRef"]["target"]["oid"]
-    if base != base_checked:
+    if moved["ahead_by"] and base != base_checked:
         theirs, theirs_cut = touched(moved)
         ours, ours_cut = touched(own)
         redo = f"update the branch, or run its checks on the two combined and pass --base-checked {base}"
         if theirs & ours:
             gaps.append(f"the base has since changed {', '.join(sorted(theirs & ours)[:5])}, which it touches; {redo}")
-        elif theirs and ours and (theirs_cut or ours_cut):
+        elif theirs_cut or ours_cut:
             gaps.append(f"too many files changed to tell whether the base touched the same ones; {redo}")
+        elif not allow_behind:
+            gaps.append(f"the base has {moved['ahead_by']} commits it lacks, so its checks did not run on them; {redo}")
+
+    status = pr["mergeStateStatus"]
+    if status == "UNKNOWN":
+        waits.append("the host is still working out whether it can merge")
+    elif status == "BEHIND":
+        gaps.append("the host requires the branch to be up to date; update it")
+    elif status not in ALLOWS_MERGE and not gaps and not waits:
+        gaps.append(f"the host does not allow the merge ({status}): a required check has not reported, "
+                    "or a branch rule is unmet; report it, it is not yours to bypass")
     return gaps, waits, notes
 
 
@@ -156,13 +176,16 @@ def main(argv=None, run=gh):
     p.add_argument("pull_request")
     p.add_argument("--head", required=True, metavar="SHA", help="full revision the verdict covers")
     p.add_argument("--base-checked", metavar="SHA", help="base revision the checks were run against, combined")
+    p.add_argument("--allow-behind", action="store_true", help="accept base commits that touch other files")
+    p.add_argument("--no-checks", action="store_true", help="the project reports no checks to the host")
     a = p.parse_args(argv)
     for sha in filter(None, (a.head, a.base_checked)):
         if not re.fullmatch(r"[0-9a-f]{40}", sha):
             p.error(f"{sha!r} is not a full 40-character revision")
     try:
         pr, viewer, moved, own = fetch(parse_ref(a.pull_request, run), run)
-        gaps, waits, notes = judge(pr, viewer, moved, own, a.head, a.base_checked)
+        gaps, waits, notes = judge(pr, viewer, moved, own, a.head, a.base_checked,
+                                   a.allow_behind, a.no_checks)
     except (Unreadable, LookupError, TypeError, ValueError) as error:
         print(f"cannot tell: {type(error).__name__}: {error}", file=sys.stderr)
         return CANNOT_TELL

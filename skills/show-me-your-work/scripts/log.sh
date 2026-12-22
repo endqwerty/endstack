@@ -41,4 +41,5 @@ if [ ! -s "$logfile" ]; then
 fi
 IFS= read -r first < "$logfile" || true
 [ "$first" = "$header" ] || fail "$logfile has other columns; start a new log beside it"
+[ -z "$(tail -c 1 -- "$logfile")" ] || printf '\n' >> "$logfile"
 printf '%s\n' "$row" >> "$logfile"

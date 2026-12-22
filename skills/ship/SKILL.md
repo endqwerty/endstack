@@ -16,8 +16,8 @@ Own only the landing the user authorized.
 2. Land only with [verify](../verify/SKILL.md)'s passing verdict or a
    documented exemption, and when [ready_pr.py](scripts/ready_pr.py), given
    the pull request and the revision that verdict covers, exits 0. It decides
-   the head, required checks, moved base, unanswered findings and whether the
-   host reports it mergeable, and names each gap. Answer the plain comments it
+   the head, required checks on the current base, unanswered review threads
+   and whether the host allows the merge, and names each gap. Answer the plain comments it
    only counts. Where it cannot run, check its `--help` list by hand.
    Otherwise report the gap; do not ask for approval. To wait
    on pending checks, use the harness's pull request watcher if it has one,

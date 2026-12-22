@@ -44,5 +44,14 @@ class LogTest(unittest.TestCase):
         self.assertEqual(len(self.lines()), 3)
 
 
+    def test_a_missing_final_newline_does_not_join_rows(self):
+        self.add("r", "p", "d", "w", "e", "ok")
+        with open(self.log, "r+") as f:
+            text = f.read().rstrip("\n")
+            f.seek(0); f.truncate(); f.write(text)
+        self.add("r", "p", "d", "w", "e", "ok")
+        self.assertEqual([len(line.split("\t")) for line in self.lines()], [7, 7, 7, 1])
+
+
 if __name__ == "__main__":
     unittest.main()

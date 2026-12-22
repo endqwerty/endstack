@@ -25,6 +25,11 @@ class ProseTest(unittest.TestCase):
                      "It's a \"crucial\" quote.", "not only one", "Run `a — b` now.", "[x](https://e.com/a—b) and https://e.com/;"]:
             with self.subTest(text):
                 self.assertEqual(kinds(text, doc=True), [])
+        for text in ["Edit /etc/hosts over TCP/IP.", "Run:\n\n    a; b\n    c; d\n\nDone."]:
+            self.assertEqual(kinds(text, doc=True), [])
+        for text, kind in [("Turn it on/off.", "slash"), ("1. It is easy to run.", "minimizer in a step"),
+                           ("- item\n\n    more; text", "semicolon"), ("1. " + "word " * 21, "sentence of 21 words")]:
+            self.assertEqual([k for _, k in kinds(text, doc=True)], [kind])
 
     def test_skips_what_is_not_prose_and_keeps_line_numbers(self):
         text = "---\nname: a — b\n---\n```sh\n# crucial — x\n```\n> crucial\n\n<!-- crucial\n-->\n~~~\ncrucial\n~~~\nPivotal.\n"

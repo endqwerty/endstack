@@ -3,7 +3,7 @@
 ## 2026-12-21 — Decidable rules move from skill prose into scripts
 
 - `ship` and `babysit` ask the new `ready_pr.py` whether a pull request may
-  land. `verify` compares patches with `patch_id.py`. `unslop` and
+  land. `verify` compares patches with `same_patch.py`. `unslop` and
   `technical-writing` run `check_prose.py`. The prose those replace is gone.
 - `show-me-your-work`: `log.sh` takes a run id and writes a `run` column, which
   replaces the `start` row rules. It refuses a log with the old columns.

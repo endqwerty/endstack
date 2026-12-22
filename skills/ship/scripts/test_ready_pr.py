@@ -10,13 +10,13 @@ def check(name="ci", status="COMPLETED", conclusion="SUCCESS", required=False):
     return {"__typename": "CheckRun", "name": name, "status": status, "conclusion": conclusion, "isRequired": required}
 
 
-def thread(author, resolved=False):
-    return {"isResolved": resolved, "path": "x.py", "comments": {"nodes": [{"author": author and {"login": author}, "url": "U"}]}}
+def thread(author, resolved=False, count=2):
+    return {"isResolved": resolved, "path": "x.py", "comments": {"totalCount": count, "nodes": [{"author": author and {"login": author}, "url": "U"}]}}
 
 
-def pull(checks=(), threads=(), more_threads=False, more_checks=False, **over):
+def pull(checks=(check(),), threads=(), more_threads=False, more_checks=False, **over):
     pr = {"url": "https://github.com/o/r/pull/7", "state": "OPEN", "isDraft": False, "headRefOid": HEAD,
-          "mergeable": "MERGEABLE", "reviewDecision": None, "author": {"login": "me"}, "comments": {"totalCount": 0},
+          "mergeable": "MERGEABLE", "mergeStateStatus": "CLEAN", "reviewDecision": None, "author": {"login": "me"}, "comments": {"totalCount": 0},
           "reviews": {"totalCount": 0, "nodes": []}, "baseRef": {"target": {"oid": BASE}},
           "reviewThreads": {"pageInfo": {"hasNextPage": more_threads}, "nodes": list(threads)},
           "commits": {"nodes": [{"commit": {"statusCheckRollup": {"contexts": {
@@ -32,7 +32,7 @@ def run(pr, *args, moved=(), own=("x.py",), viewer="viewer", head=HEAD):
         if "graphql" in a:
             return json.dumps({"data": {"viewer": {"login": viewer}, "repository": {"pullRequest": copy.deepcopy(pr)}}})
         files = moved if a[-1].endswith(f"{pr['headRefOid']}...{BASE}") else own
-        return json.dumps({"files": [f if isinstance(f, dict) else {"filename": f} for f in files]})
+        return json.dumps({"ahead_by": len(moved), "files": [f if isinstance(f, dict) else {"filename": f} for f in files]})
     out = io.StringIO()
     with redirect_stdout(out), redirect_stderr(out):
         code = rp.main(["7", "--head", head, *args], gh)
@@ -47,7 +47,15 @@ class ReadyTest(unittest.TestCase):
 
     def test_ready(self):
         self.assertRun(0, f"ready: https://github.com/o/r/pull/7 at {HEAD}", pull([check(), check("s", conclusion="SKIPPED")]))
-        self.assertRun(0, "reports no checks", pull())
+        self.assertRun(1, "no check has reported", pull(()))
+        self.assertRun(0, "no checks reported", pull(()), "--no-checks")
+
+    def test_the_host_blocking_the_merge_is_never_ready(self):
+        for status, code in (("BLOCKED", 1), ("BEHIND", 1), ("DIRTY", 1), ("NEW_STATE", 1), ("UNKNOWN", 4), ("UNSTABLE", 0), ("HAS_HOOKS", 0)):
+            with self.subTest(status):
+                self.assertRun(code, "ready" if not code else "the host", pull(mergeStateStatus=status))
+        waiting = pull([check(status="IN_PROGRESS", conclusion=None)], mergeStateStatus="BLOCKED")
+        self.assertRun(4, "still running", waiting)
 
     def test_state_gaps(self):
         for over, text in [({"state": "MERGED"}, "merged, not open"), ({"state": "CLOSED"}, "closed, not open"),
@@ -75,17 +83,21 @@ class ReadyTest(unittest.TestCase):
         self.assertRun(1, "unanswered", pull(threads=[thread(None)], author=None))
         for t in (thread("bot", True), thread("me"), thread("viewer")):
             self.assertRun(0, "ready", pull(threads=[t]))
+        self.assertRun(1, "unanswered", pull(threads=[thread("me", count=1)]))
         self.assertRun(1, "over 100 review threads", pull(more_threads=True))
         self.assertRun(0, "2 comments, 1 review bodies", pull(
             comments={"totalCount": 2}, reviews={"totalCount": 2, "nodes": [{"body": "why?"}, {"body": " "}]}))
 
     def test_base_moved(self):
-        self.assertRun(0, "ready", pull(), moved=["y.py"])
+        self.assertRun(0, "ready", pull())
+        self.assertRun(1, "1 commits it lacks", pull(), moved=["y.py"])
+        self.assertRun(0, "ready", pull(), "--allow-behind", moved=["y.py"])
+        self.assertRun(1, "changed x.py", pull(), "--allow-behind", moved=["x.py"])
         self.assertRun(1, "changed x.py", pull(), moved=["x.py", "y.py"])
         self.assertRun(1, "changed x.py", pull(), moved=[{"filename": "z.py", "previous_filename": "x.py"}])
         self.assertRun(0, "ready", pull(), "--base-checked", BASE, moved=["x.py"])
         self.assertRun(1, "changed x.py", pull(), "--base-checked", OTHER, moved=["x.py"])
-        self.assertRun(1, "too many files", pull(), moved=[f"f{i}" for i in range(300)])
+        self.assertRun(1, "too many files", pull(), "--allow-behind", moved=[f"f{i}" for i in range(300)])
 
     def test_cannot_tell(self):
         self.assertRun(2, "cannot tell", pull(commits={"nodes": []}))
