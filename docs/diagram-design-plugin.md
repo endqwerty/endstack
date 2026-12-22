@@ -26,16 +26,19 @@ Read at `70eafe3` (version 2.6.279):
 
 - No install hooks, no telemetry and no MCP server that starts on its own.
   `mcp_server.py` ships but no manifest registers it.
-- One script reaches the network: `report_issue.py` drafts an issue for
-  upstream's public tracker. It sends nothing without `--submit` or
-  `--check-duplicates`, and the skill asks for approval before either.
-- Its pages load Google Fonts when opened, unless the style guide says to use
-  system fonts.
+- `report_issue.py` drafts an issue for upstream's public tracker. It sends
+  nothing without `--submit` or `--check-duplicates`, and the skill asks for
+  approval before either.
+- Its pages load Google Fonts when opened, the PNG and PDF exporters included,
+  unless the style guide says to use system fonts. Taking a style from a
+  website fetches that site, only when the user picks that option.
 - On first use in a project it asks which style to use, and it states a plan
   before drawing. An unattended run takes the default style and says so.
-- A style loaded without a project marker is written into the installed copy,
-  which the next pin replaces. Choose a style with a `.diagram-design` marker
-  in the project instead; the profile then lives in `~/.diagram-design/`.
+- A style loaded without a project marker is written into the installed copy.
+  The next pin replaces that copy, and on Antigravity the next `homelab sync`
+  does, because sync compares its files with what it installed. Choose a style
+  with a `.diagram-design` marker in the project instead; the profile then lives
+  in `~/.diagram-design/`.
 
 Upstream releases several times a day and has no tags to pin to, so move the pin
 only for a fix or a type you need.
@@ -62,13 +65,14 @@ only for a fix or a type you need.
 
 - Over-triggering: `frontend-landing` at `f43472b` scored 1.00 on both agents,
   and neither opened diagram-design.
-- Claude's two figures, rendered side by side, were both correct and readable.
-  The skill's version adds hierarchy, a legend and a note on the main point.
+- Claude's two figures, rendered side by side, were both correct and readable,
+  each with a legend and the main point marked. They differ in style.
 
 The scores show that the route and the install work. One run per arm does not
-show that figures are better in general. Antigravity was not run through the
-eval, and choosing between `archify` and `diagram-design` was not tested:
-the eval does not install `archify`.
+show that figures are better in general. On `main` both agents looked for
+`archify`, which the eval does not install, so those arms drew with no diagram
+skill. `f43472b` said "app UI" where the merged route says "web app UI", as
+`main` does. Antigravity was not run through the eval, and choosing between `archify` and `diagram-design` was not tested.
 
 To reverse: delete the `diagram-design` entry from `plugins.json`, restore the
 diagram line in `ROUTING.md`, then move homelab's endstack pin; sync uninstalls
