@@ -15,8 +15,9 @@
     accepts base commits that touch none of the pull request's files
 
 It never reads the verdict, or judges plain comments and review bodies: it counts those
-for you to read. Anything it cannot read in full is a gap, never a pass. One limit: where
-no check is marked required, it cannot know of a check that has yet to report.
+for you to read. Anything it cannot read in full is a gap, never a pass. Two limits: where
+no check is marked required, it cannot know of a check that has yet to report, and when you
+and the user share a login, the user's follow-up in a thread looks like your reply.
 
 Exit 0 ready, 1 a gap to fix or report, 4 only waiting (checks or mergeability), 2 cannot tell.
 """

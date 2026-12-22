@@ -5,8 +5,8 @@
     same_patch.py <base> <head> --was <record>        checks the current revision against it
 
 <base> is the branch the change merges into. The check merges the earlier patch onto the
-commit the current head starts from, and the patch is the same only when that gives exactly
-the current head's files, byte for byte. It then lists every file the base branch changed
+commit the current head starts from, and the patch is the same only when that merges without
+a conflict and gives exactly the current head's files, byte for byte. It then lists every file the base branch changed
 since the verdict, whether or not the head was updated onto it.
 
 Exit 0 recorded, or the same patch; 1 the patch changed (each file that differs is listed);
@@ -22,9 +22,13 @@ class GitError(Exception):
     pass
 
 
-def git(*args, ok=(0,)):
-    done = subprocess.run(["git", *args], capture_output=True)
-    if done.returncode not in ok:
+def run(*args):
+    return subprocess.run(["git", *args], capture_output=True)
+
+
+def git(*args):
+    done = run(*args)
+    if done.returncode:
         raise GitError(done.stderr.decode(errors="replace").strip() or f"git {args[0]} failed")
     return done.stdout.decode(errors="replace")
 
@@ -41,9 +45,14 @@ def files(old, new):
 
 
 def replay(start, old_start, old_head):
-    """The tree of the old patch merged onto `start`; conflicts stay in it as markers."""
-    return git("merge-tree", "--write-tree", "--no-messages", f"--merge-base={old_start}", start, old_head,
-               ok=(0, 1)).splitlines()[0]
+    """(tree, conflicted files) of the old patch merged onto `start`."""
+    done = run("merge-tree", "--write-tree", "--no-messages", "--name-only", "-z", f"--merge-base={old_start}", start, old_head)
+    if done.returncode not in (0, 1):
+        raise GitError(done.stderr.decode(errors="replace").strip() or "git merge-tree failed")
+    tree, *conflicts = [n for n in done.stdout.decode(errors="replace").split("\0") if n]
+    if done.returncode and not conflicts:
+        raise GitError("the merge conflicts, but git names no file")
+    return tree, conflicts
 
 
 def main(argv=None):
@@ -64,9 +73,10 @@ def main(argv=None):
         if not m:
             raise GitError(f"not a record: {a.was!r}; pass the printed <base>..<head> whole")
         old_base, old_head = commit(m[1]), commit(m[2])
-        differs = files(replay(start, git("merge-base", old_base, old_head).strip(), old_head), head)
+        tree, conflicts = replay(start, git("merge-base", old_base, old_head).strip(), old_head)
+        differs = sorted(set(files(tree, head)) | set(conflicts))
         moved = files(old_base, base)
-    except (GitError, OSError, IndexError) as error:
+    except (GitError, OSError, ValueError) as error:
         print(f"cannot tell: {error}", file=sys.stderr)
         return 2
     print("patch changed: the verdict does not cover these files" if differs

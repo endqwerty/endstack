@@ -96,6 +96,20 @@ class SamePatchTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("\nchanged: a\n", out)
 
+    def test_a_conflict_without_markers_is_a_change(self):
+        self.git("checkout", "-q", "main")
+        self.commit("logo", logo="\0one")
+        self.git("checkout", "-q", "-B", "work", "main")
+        self.commit("patch", logo="\0mine", other="3\n")
+        record = self.run_script("main", "HEAD")[1].strip()
+        self.git("checkout", "-q", "main")
+        self.commit("base logo", logo="\0theirs")
+        self.git("checkout", "-q", "-B", "work", "main")
+        self.commit("rebased, logo lost", other="3\n")
+        code, out = self.run_script("main", "HEAD", "--was", record)
+        self.assertEqual(code, 1, out)
+        self.assertIn("\nchanged: logo\n", out)
+
     def test_lists_files_from_a_subdirectory(self):
         os.mkdir(os.path.join(self.dir, "sub"))
         self.commit("more", **{"sub/t": "t\n", "odd name\u00e9": "x"})

@@ -25,15 +25,17 @@ written that day.
 A new check also rejects a bundled file that its skill never mentions.
 
 `ready_pr.py` fails closed. A merge the host blocks, no reported check, or
-data it cannot read is never a pass. It has one limit. Where a repository marks
-no check as required, it cannot know of a check that has yet to report. It does
-not judge plain comments or review bodies. It counts them for the agent to read.
+data it cannot read is never a pass. It has two limits. Where a repository marks
+no check as required, it cannot know of a check that has yet to report. Agents
+post under Daniel's login, so his follow-up in a thread looks like their reply.
+It does not judge plain comments or review bodies. It counts them for the agent
+to read.
 
 The first version of that script passed 15 pull requests that GitHub blocks. A
 verifier found this by running it on real ones, and the test now covers it.
 
 `same_patch.py` merges the reviewed patch onto the new base and compares the
-result with the current files byte for byte. A fingerprint of the diff, tried
+result with the current files byte for byte. A merge that conflicts is a change. A fingerprint of the diff, tried
 first, missed an edit moved between identical blocks.
 
 unslop keeps the rules its script checks. Most of its loads are for replies, and
