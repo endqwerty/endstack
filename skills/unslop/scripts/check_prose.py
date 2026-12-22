@@ -33,7 +33,7 @@ DOC_RULES = [
     (r";", "semicolon", "split the sentence"),
     (r"\b(?:e\.g\.|i\.e\.|(?<!/)etc\b\.?|viz\.)", "Latin abbreviation", "write 'for example' or 'that is', or finish the list"),
     (r"\w\(e?s\)", "'(s)'", "use the plural"),
-    (r"(?<![\w/.~@-])[a-z]+/[a-z]+(?![\w/-]|\.\w)", "slash", "say 'or' or 'and', and put a path in code font"),
+    (r"(?-i:(?<![\w/.~@-])[a-z]+/[a-z]+(?![\w/-]|\.\w))", "slash", "say 'or' or 'and', and put a path in code font"),
     (r"\bplease\b", "please", "give the instruction"),
 ]
 STEP_RULE = (r"\b(?:simply|easy|easily|quickly|just)\b", "minimizer in a step", "delete it")
@@ -64,15 +64,16 @@ def prose(text):
 
 
 def sentences(text):
-    """(offset, sentence) for each sentence, joined across wrapped lines."""
+    """(offset, sentence, whether it is in a numbered step), joined across wrapped lines."""
     start, block = 0, []
 
     def flush():
         if block:
             joined = "\n".join(line for _, line in block)
-            at = 0
-            for part in re.split(r"(?<=[.!?:])\s+", joined):
-                yield block[0][0] + joined.index(part, at), part
+            marker = ITEM.match(joined)
+            at = marker.end() if marker else 0
+            for part in re.split(r"(?<=[.!?:])\s+", joined[at:]):
+                yield block[0][0] + joined.index(part, at), part, bool(STEP.match(joined))
                 at = joined.index(part, at) + len(part)
     for line in text.split("\n"):
         if not line.strip() or line.lstrip().startswith(("#", "|")) or ITEM.match(line):
@@ -116,9 +117,9 @@ def check(text, doc=False):
                 for s in re.finditer(pattern, line, re.I):
                     add(offset + s.start(), f"{name}: {s[0]!r}; {fix}")
             offset += len(line) + 1
-        for at, sentence in sentences(clean):
-            words = len(re.findall(r"[^\s*_\[\]()]*\w[^\s]*", ITEM.sub("", sentence)))
-            limit = MAX_STEP_WORDS if STEP.match(sentence) else MAX_WORDS
+        for at, sentence, step in sentences(clean):
+            words = len(re.findall(r"[^\s*_\[\]()]*\w[^\s]*", sentence))
+            limit = MAX_STEP_WORDS if step else MAX_WORDS
             if words > limit:
                 add(at, f"sentence of {words} words: {' '.join(sentence.split()[:6])!r}...; split it (limit {limit})")
     return sorted(found)
