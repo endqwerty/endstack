@@ -3,20 +3,16 @@
 A verdict covers a patch: the change's diff against its base, not its
 revision. Judge by patch.
 
-At each verdict, record the revision, the base and the patch identity: a
-fingerprint of the base-to-head diff that ignores line offsets and commit
-metadata, so the same diff on a new base gives the same identity, but keeps
-every byte of the changed lines, whitespace included. Compare the recorded
-identity with the current one before relying on the verdict. The author does
-the comparison and records it; a claim that "nothing changed" without it, or
-matching commit messages, a summary or an older revision's check, carries
-nothing.
+At each verdict, keep the record [patch_id.py](../scripts/patch_id.py) prints
+for the base and head. Before relying on that verdict later, the author runs it
+again with `--was` and that record. Exit 0 means the same patch, 1 a changed
+one with its files listed. Nothing else carries a verdict.
 
 ## Same patch on a new base
 
 The verdict stands. Rerun the required checks at the new revision and confirm
-it can still merge. If the base changed something the patch calls or depends
-on (a caller, a function it calls, a shared type, a dependency version), also
+it can still merge. If a listed `base changed` file holds something the patch
+calls or depends on (a caller, a function it calls, a shared type, a dependency version), also
 run the change's own checks on the combined result: a pass keeps the verdict,
 a failure is a finding and needs a fresh verdict. A rebase that needed a
 conflict resolution changed the patch; the next sections apply.

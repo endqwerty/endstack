@@ -17,6 +17,8 @@ GRADER_KEYS = {
     "tool_used": ({"type", "tool"}, {"input_match", "min", "max", "weight"}),
     "llm": ({"type", "criteria"}, {"weight"}),
 }
+# Skills with no case yet. Only shrink this: a new skill, or one whose behaviour changes, gets a case.
+NO_CASE = {"arena", "autopilot-full", "benchmark-checklist", "bro", "correct", "how", "ketchup", "sharpen", "swarm"}
 TARGETS = {"last_message", "trace", "files"}
 
 
@@ -113,7 +115,7 @@ def frontmatter(path):
     return parse_fields(m.group(1).split("\n")), m.group(2)
 
 
-def check_prompt(case, path, skills, problems):
+def check_prompt(case, path, skills, problems, tagged):
     fm, body = frontmatter(path)
     for k in sorted(set(fm) & RUNNER_KEYS):
         problems.append(f"{path}: {k} is set by the runner; remove it")
@@ -125,6 +127,7 @@ def check_prompt(case, path, skills, problems):
     if not isinstance(tags, list) or not tags:
         problems.append(f"{path}: tags must list the skills the case exercises")
     else:
+        tagged.update(tags)
         for t in tags:
             if t not in skills:
                 problems.append(f"{path}: tag {t!r} is not a skill in skills/ or plugins.json")
@@ -190,11 +193,16 @@ def check_js(patterns, problems):
         problems.append("node failed: " + out.stderr.strip())
 
 
+def check_coverage(local, tagged):
+    return [f"evals: no case is tagged {s}; add one" for s in sorted(local - tagged - NO_CASE)] + \
+        [f"evals: {s} has a case or is gone; remove it from NO_CASE in evals/check-evals.py" for s in sorted(NO_CASE & tagged | NO_CASE - local)]
+
+
 def main():
     skills = set(os.listdir(os.path.join(ROOT, "skills")))
     with open(os.path.join(ROOT, "plugins.json"), encoding="utf-8") as f:
         skills |= {s for p in json.load(f)["plugins"] for s in p["skills"]}
-    problems, patterns, cases = [], [], 0
+    problems, patterns, cases, tagged = [], [], 0, set()
     for case in sorted(os.listdir(EVALS)):
         base = os.path.join(EVALS, case)
         if not os.path.isdir(base) or case == "results" or case.startswith(("_", ".")):
@@ -203,7 +211,7 @@ def main():
         prompt = os.path.join(base, "prompt.md")
         graders = os.path.join(base, "graders")
         try:
-            check_prompt(case, prompt, skills, problems)
+            check_prompt(case, prompt, skills, problems, tagged)
         except (OSError, ValueError) as e:
             problems.append(f"{prompt}: {e}")
         files = sorted(f for f in os.listdir(graders) if f.endswith(".md")) if os.path.isdir(graders) else []
@@ -215,6 +223,7 @@ def main():
             except (OSError, ValueError) as e:
                 problems.append(f"{os.path.join(graders, f)}: {e}")
     check_js(patterns, problems)
+    problems += check_coverage(set(os.listdir(os.path.join(ROOT, "skills"))), tagged)
     for p in problems:
         print(os.path.relpath(p, ROOT) if os.path.isabs(p.split(":")[0]) else p)
     print(f"{cases} case(s), {len(patterns)} pattern(s), {len(problems)} problem(s)")

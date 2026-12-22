@@ -31,17 +31,15 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 - Talk to the reader as "you", in the present tense.
 - Write instructions as commands. Put the condition before the instruction and the common case first.
-- No "please", and never "simply", "easy", or "quickly" in a procedure.
 - Don't pre-announce, and don't start consecutive sentences with the same phrase.
 - Link with words that say where the link goes.
-- Headings carry the point. One h1 per page, no skipped levels.
+- Headings carry the point.
 - Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
-- Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc.".
+- Code goes in code font. UI elements go in bold. Use serial commas.
 
 ## Make statements load one at a time (STE rules)
 
 - One instruction per sentence.
-- Split instructions longer than about 20 words and other sentences longer than about 25.
 - Put the warning or condition before the step it guards.
 - Give each word one meaning.
 - Write procedures as direct commands, never as narration and never in the passive.
@@ -52,12 +50,13 @@ One document, one mode. Don't mix modes. Split and link instead.
 - Break up long noun strings.
 - Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
 - Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
-- No semicolons, no slashes, and no "(s)". Make text in parentheses a full grammatical unit.
-- Skip idioms, colloquialisms, and Latin abbreviations.
+- Make text in parentheses a full grammatical unit.
+- Skip idioms and colloquialisms.
 
 ## Voice and repo specifics
 
-- Apply the [unslop](../unslop/SKILL.md) skill to every doc this skill touches. It owns the sentence rules (filler, plain words, active voice, dashes, one name per thing) and the slop catalog; this skill does not repeat them.
+- Apply the [unslop](../unslop/SKILL.md) skill to every doc this skill touches. It owns the sentence rules.
+- Run [check_prose.py](../unslop/scripts/check_prose.py) with `--doc` on each draft, pull request text and commit messages included, and fix what it names. It holds the rules on sentence length, headings, semicolons and abbreviations. Keep a flagged line only when it is right as it stands, such as a quotation.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
