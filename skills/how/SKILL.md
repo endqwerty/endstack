@@ -16,7 +16,10 @@ Give one read-only worker the user's question and this brief, if the harness has
 
 > You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
 
-When the person also asks why it is shaped that way, run the [why](../why/SKILL.md) skill alongside, in parallel if separate workers are available. Keep its confidence language intact; its hedges are findings, not style. Match the size to the question: a subsystem gets the full brief, a small change may need only a read of the code.
+When the person also asks why it is shaped that way, check commit history and
+pull requests alongside the code, keeping confidence language intact (its hedges
+are findings, not style). Match the size to the question: a subsystem gets the
+full brief, a small change may need only a read of the code.
 
 ## 2. Explain
 

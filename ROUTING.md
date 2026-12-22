@@ -11,17 +11,13 @@ opt-out. Reviewing and checking safety are tasks, however short.
   `autopilot-full` only on an explicit request to merge, land or ship;
   "autopilot" or "full send" on a change is that request for the latter, with
   no waiting for approval. "Full stop": build, then babysit to ready, unmerged.
-- What a change could break past its diff, or if it is a one-way door:
-  `blast-radius`.
 - A change of three or more verifiable units, or several pull requests:
   `orchestrate` coordinates fresh workers, landing only on an explicit request.
 - Waiting on any pull request: `pr-watch`.
 - Independent parts worth running at once: `swarm`.
-- Any prose, replies included: `unslop`. Docs, README, RFC, PR text, commit
-  messages: also `technical-writing`.
-- The user asks how code works: `how`; why it is shaped that way: `why`.
-- Design: `architect` for non-trivial code crossing a function boundary or
-  adding a module; `principles` for stateful or branchy logic or a design call;
+- Docs, README, RFC, PR text, commit messages: `technical-writing` and `unslop`.
+- The user asks how code works: `how`.
+- Design: `principles` for stateful or branchy logic or a design call;
   an intent-shaped feature: `egm-brainstorm`, `egm-draft`, `egm-review` (any
   design doc); agent rules: `egm-review-loop`; docs vs code: `egm-drift-report`;
   optional for a change: `egm-lite`. EGM keeps gates unless project rules say
@@ -33,10 +29,8 @@ opt-out. Reviewing and checking safety are tasks, however short.
   test, or a failing or regression test asked for: `test-design`.
 - Writing code: no comments, except license headers, public API docs, formatter
   or style-only lint directives, and one line naming a constraint you can't
-  change; reasoning goes in the commit or PR. Cleaning up existing ones:
-  `no-comments`.
-- Contested design ("tear this apart"): `interrogate`. Competing attempts at
-  one artifact: `arena`.
+  change; reasoning goes in the commit or PR.
+- Competing attempts at one artifact: `arena`.
 - A timing or performance number to report, compare or limit:
   `benchmark-checklist`.
 - Long, unattended or multi-phase work: `show-me-your-work`. A loop on one goal
