@@ -221,6 +221,13 @@ Google's DemoLab plugin is pinned in `plugins.json` like EGM, and web UI work
 routes to its `gemini-frontend-design`; its `deep-research` is not routed
 ([docs/demolab-plugin.md](docs/demolab-plugin.md)).
 
+### diagram-design (2026-12-21)
+
+Cathryn Lavery's diagram-design plugin is pinned in `plugins.json`. Diagrams
+route to it unless they come from a checked model (`statechart`) or must be
+explorable or code-backed (`archify`)
+([docs/diagram-design-plugin.md](docs/diagram-design-plugin.md)).
+
 ### Upstream review at de8ee15 (2026-11-10)
 
 Reviewed the 23 pstack commits after `190d287` through `de8ee15`. Adapted

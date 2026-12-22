@@ -53,6 +53,12 @@ Web UI work uses `gemini-frontend-design` from Google's
 same way. The plugin also brings its `deep-research` skill, which ROUTING.md
 does not route but agents can still pick up on their own. Why and the eval: [docs/demolab-plugin.md](docs/demolab-plugin.md).
 
+Figures use [diagram-design](https://github.com/cathrynlavery/diagram-design),
+pinned the same way: static, branded HTML and SVG diagrams, and redraws of
+draw.io, Mermaid, Excalidraw and PlantUML files. `archify` keeps explorable and
+code-backed diagrams, `statechart` checked models. Why, the review and the eval:
+[docs/diagram-design-plugin.md](docs/diagram-design-plugin.md).
+
 ## Why not just install pstack
 
 pstack is a Cursor plugin: Cursor-only entry points, Grok and Opus named per
@@ -67,7 +73,7 @@ in its `AGENTS.md`.
 
 ## Install
 
-Only `skills/` is installable (29 skills); the EGM plugin installs separately
+Only `skills/` is installable (29 skills); the plugins in `plugins.json` install separately
 ([Dependencies](#dependencies)). Add `-s build -s verify ...` to take a subset.
 
 **With npx** (any machine; installs to Claude Code, Codex, Kiro and other agents):

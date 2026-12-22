@@ -1,5 +1,15 @@
 # Change log
 
+## 2026-12-21 — diagram-design plugin for figures
+
+- `plugins.json` pins `diagram-design@diagram-design` at `70eafe3`; homelab
+  installs it into Claude Code, Codex and Antigravity. `ROUTING.md` sends
+  diagrams to it, except checked-model states and bug paths (`statechart`) and
+  explorable or code-backed ones (`archify`). Two other bullets lose a few
+  words to pay for it, so the index stays under its 3,100-byte cap.
+- New case `diagram-figure`. Review, costs and evidence:
+  [docs/diagram-design-plugin.md](docs/diagram-design-plugin.md).
+
 ## 2026-12-20 — PDD proof gates, pre-code adversarial alignment, skill handoffs, and merge authority
 
 - `formal-verification` and its `create.md`, `maintain.md`, and `report.md`

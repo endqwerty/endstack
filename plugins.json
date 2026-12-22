@@ -25,6 +25,15 @@
         "deep-research",
         "gemini-frontend-design"
       ]
+    },
+    {
+      "name": "diagram-design",
+      "repository": "https://github.com/cathrynlavery/diagram-design.git",
+      "revision": "70eafe3b5ab4637a3a6fb6a18b5dc1d4f961c3bc",
+      "marketplace": "diagram-design",
+      "skills": [
+        "diagram-design"
+      ]
     }
   ]
 }
