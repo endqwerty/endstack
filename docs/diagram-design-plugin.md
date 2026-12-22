@@ -58,7 +58,7 @@ only for a fix or a type you need.
 | Agent | main | head | What changed |
 |---|---|---|---|
 | Claude | 0.88 | 1.00 | read the skill; main already met every output check |
-| Codex | 0.50 | 1.00 | read the skill; main drew a figure with no inline SVG and with shadows |
+| Codex | 0.50 | 1.00 | read the skill; main laid the figure out in HTML and CSS, with shadows, not as one scalable SVG |
 
 - Over-triggering: `frontend-landing` at `f43472b` scored 1.00 on both agents,
   and neither opened diagram-design.
