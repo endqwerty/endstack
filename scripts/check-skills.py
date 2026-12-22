@@ -91,6 +91,53 @@ def check(root, only=None):
                         continue
                     if not os.path.exists(os.path.normpath(os.path.join(dirpath, t))):
                         problems.append(f"{rel}: broken link {t}; fix the path or drop the link")
+        problems += check_files(root, name)
+    return problems
+
+
+def check_files(root, name):
+    """Every bundled file is reached from the skill's own Markdown, and every script has a test."""
+    problems, d = [], os.path.join(root, "skills", name)
+    pages, files = {}, []
+    for dirpath, dirs, names in os.walk(d):
+        dirs[:] = [x for x in dirs if x != "__pycache__"]
+        for f in names:
+            rel = os.path.relpath(os.path.join(dirpath, f), d)
+            files.append(rel)
+            if f.endswith(".md"):
+                with open(os.path.join(dirpath, f), encoding="utf-8") as page:
+                    pages[rel] = page.read()
+    for rel in sorted(files):
+        base = os.path.basename(rel)
+        if rel in ("SKILL.md", POLICY) or (rel.startswith("scripts" + os.sep) and base.startswith("test_")):
+            continue
+        if not any(base in text for page, text in pages.items() if page != rel):
+            problems.append(f"{name}: {rel} is never mentioned in the skill, so no agent opens it; link it where it applies or delete it")
+        if rel.startswith("scripts" + os.sep):
+            test = os.path.join("scripts", f"test_{os.path.splitext(base)[0]}.py")
+            if test not in files:
+                problems.append(f"{name}: {rel} has no test; add {test}")
+    return problems
+
+
+def check_readme(root):
+    """README.md's skill table and counts match skills/."""
+    path = os.path.join(root, "README.md")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    real = sorted(n for n in os.listdir(os.path.join(root, "skills")) if os.path.isdir(os.path.join(root, "skills", n)))
+    table = re.search(r"\| Group \| Skills \|\n\|[^\n]*\n((?:\|[^\n]*\n)+)", text)
+    if not table:
+        return ["README.md: no '| Group | Skills |' table; restore it"]
+    listed = re.findall(r"[a-z][a-z0-9-]*", re.sub(r"\([^)]*\)", "", " ".join(row.split("|")[2] for row in table[1].splitlines())))
+    problems = [f"README.md: skill table lacks {n}; add it to a row" for n in real if n not in listed]
+    problems += [f"README.md: skill table lists {n}, which is not in skills/; drop it" for n in listed if n not in real]
+    problems += [f"README.md: skill table lists {n} twice; keep one" for n in sorted(set(listed)) if listed.count(n) > 1]
+    for pattern, count in ((r"(\d+) role skills", len(real) - len(CORE & set(real))), (r"\((\d+) skills\)", len(real))):
+        found = re.findall(pattern, text)
+        if not found:
+            problems.append(f"README.md: no count matching {pattern!r}; restore it")
+        problems += [f"README.md: says {n} where skills/ has {count}; correct the number" for n in found if int(n) != count]
     return problems
 
 
@@ -98,7 +145,7 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--only=")]
     only = next((a[7:].split(",") for a in sys.argv[1:] if a.startswith("--only=")), None)
     root = args[0] if args else os.path.join(os.path.dirname(__file__), "..")
-    probs = check(root, only)
+    probs = check(root, only) + ([] if only else check_readme(root))
     for p in probs:
         print(p)
     print(f"{len(probs)} problem(s)")

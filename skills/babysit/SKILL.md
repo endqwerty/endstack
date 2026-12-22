@@ -23,10 +23,12 @@ Own readiness of the requested pull request; the user owns the merge decision.
   `loop-judge` skill before another push, and follow its continue, pivot or
   stop call.
 - Recheck affected behaviour and get [verify](../verify/SKILL.md)'s current
-  verdict after revisions; rerun checks when the base has since changed files
-  the pull request touches. Ready means a current independent verdict or valid
-  exemption, passing required checks, no unresolved blocker, no conflict, and
-  the host reporting it mergeable.
+  verdict after revisions. Ready means a current independent verdict or valid
+  exemption, no unresolved blocker, and
+  [ready_pr.py](../ship/scripts/ready_pr.py) exiting 0 for the revision it
+  covers, with `--allow-behind`. Where that is missing or cannot run, confirm
+  by hand: passing required checks, rerun if the base changed files the pull
+  request touches, no conflict, and the host reporting it mergeable.
 
 Report readiness, fixes, declined findings with reasons, and remaining gates.
 Never merge, arm automatic merging, close the pull request or write to the

@@ -15,8 +15,8 @@ installed or maintained.
 
 ## Rules for a skill in `skills/`
 
-`python3 scripts/check-skills.py` enforces the mechanical ones (frontmatter,
-size, no tool or model names, links) and must pass.
+`python3 scripts/check.py` runs every check and must pass. It enforces the
+mechanical rules, and each failure names its fix.
 
 - Say the outcome and the roles, never the tool. No `gh`, `git`, `Task`,
   `/loop`, model names, provider names, Cursor or T3 Code features. "If the
@@ -24,10 +24,9 @@ size, no tool or model names, links) and must pass.
   Judge or reviewer roles ask for a fresh context on the author's own
   provider, never another or a named one; each provider checks its own work.
 - One skill, one job, one role. Deterministic work goes in a script, not in
-  prose. A script a skill needs ships inside that skill (`scripts/`, standard
-  library, with tests beside it run by
-  `python3 -m unittest discover -s skills/<skill>/scripts`), so it works
-  wherever the skills are installed; tooling tied to Daniel's machines stays in
+  prose, and the prose it replaces goes. A script a skill needs ships inside
+  that skill (`scripts/`, standard library), so it works wherever the skills
+  are installed; tooling tied to Daniel's machines stays in
   the `homelab` CLI.
 - **Core delivery skills** (build, babysit, ship, autopilot-full, verify): `SKILL.md` at most 2,200 bytes, judgment and policy
   only; a behaviour change gets an eval score table in the PR (below).
@@ -50,16 +49,14 @@ size, no tool or model names, links) and must pass.
 
 [ROUTING.md](ROUTING.md) is the always-on skill index: homelab copies it into
 the global rules so every turn sees it, and the hidden skills stay out of the
-catalog. Adding, renaming or dropping a skill means updating it, the README
-skill table and counts, and, after merge, the skill names in homelab's
+catalog. Adding, renaming or dropping a skill means updating it, the README and, after
+merge, the skill names in homelab's
 `skill-sources.json` (a name not listed there is not installed; your global
 rules say where the homelab checkout is). Skills from another plugin, such as
 EGM, are not copied into `skills/`: [plugins.json](plugins.json) pins each
 plugin by commit and lists its skills, and adding a plugin, moving its pin or
 changing its skill list updates homelab after merge the same way;
-`python3 scripts/check-routing.py` must pass (every skill in `skills/` named
-once, a plugin's at most once and never also in `skills/`, plugins.json well formed, the
-merge skills and a routed `orchestrate` tied to an explicit request, 3,100 bytes at most), and the copy in homelab's `agents/AGENTS.md` must match.
+the copy in homelab's `agents/AGENTS.md` must match.
 Evidence and limits: [docs/routing.md](docs/routing.md).
 
 ## Delivery
@@ -89,6 +86,7 @@ tagged with the touched skills, or for a ROUTING.md change the skills named in
 the changed lines (the full suite when no case is tagged), once each, in
 parallel: `homelab skill-eval --runs 1 --jobs <4 x cases> --case <glob> main
 HEAD`. One or two cases take about ten minutes. Paste the score table in the PR. Repeat with more runs only to confirm
-a surprising difference before acting on it. A skill with no case gets one in the same change; a hand-run dry run
+a surprising difference before acting on it. A changed skill still in
+`NO_CASE` in `evals/check-evals.py` gets a case in the same change; a hand-run dry run
 stays acceptable only for a behaviour no case can grade, and the PR says why.
 Record changes in CHANGELOG.md.

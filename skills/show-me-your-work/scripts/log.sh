@@ -1,42 +1,45 @@
 #!/usr/bin/env bash
-# Append a well-formed row to a show-me-your-work decision log (TSV).
-# Usage: log.sh <logfile> <phase> <decision> <why> <evidence> <result>
+# Append one row to a show-me-your-work decision log (TSV), creating the log if needed.
+# Usage: log.sh <logfile> <run> <phase> <decision> <why> <evidence> <result>
+#   run       this conversation's id; a pickup or replacement agent uses its own
+#   phase     the phase or workstream
+#   decision  what was chosen or done, one line
+#   why       the reason in plain words
+#   evidence  a pointer: commit, pull request, file:line or artifact path; "none" if there is none
+#   result    the outcome: tests green, reverted, INCONCLUSIVE, open
 set -euo pipefail
 
-if [ "$#" -ne 6 ]; then
-	printf 'usage: log.sh <logfile> <phase> <decision> <why> <evidence> <result>\n' >&2
+header=$'ts\trun\tphase\tdecision\twhy\tevidence\tresult'
+fail() { printf 'log.sh: %s\n' "$1" >&2; exit 1; }
+
+if [ "$#" -ne 7 ]; then
+	sed -n '3,9s/^# \{0,1\}//p' "$0" >&2
 	exit 1
 fi
 
 logfile="$1"
 shift
 
-logdir="$(dirname "$logfile")"
-if [ -n "$logdir" ] && [ "$logdir" != "." ] && [ ! -d "$logdir" ]; then
-	mkdir -p "$logdir"
-fi
+names=(run phase decision why evidence result)
+row="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+for name in "${names[@]}"; do
+	value="$(printf '%s' "$1" | tr '\t\n\r' '   ')"
+	shift
+	[ -n "${value//[[:space:]]/}" ] || fail "$name is empty; write it, or 'none' for missing evidence"
+	# A spreadsheet runs a cell that starts with one of these, and cells can hold text others wrote.
+	case "$value" in
+		[=+@-]*) value="'$value" ;;
+	esac
+	row+=$'\t'"$value"
+done
 
+mkdir -p -- "$(dirname -- "$logfile")"
 # Use `>>` here, never `>`. A network mount can fail this test for a log
 # that exists. Then the cost is one stray header line, not the rows.
 if [ ! -s "$logfile" ]; then
-	printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' >> "$logfile"
+	printf '%s\n' "$header" >> "$logfile"
 fi
-
-ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-# Strip tabs/newlines/CR so cells stay on one line, and prefix any cell
-# whose first char a spreadsheet would parse as a formula (=, +, -, @)
-# with a single quote. The skill expects this log to be read in
-# spreadsheets, so attacker-controlled evidence (PR titles, filenames,
-# generated text) must not become formula execution when a reviewer
-# opens the file.
-clean() {
-	local v
-	v=$(printf '%s' "$1" | tr '\t\n\r' '   ')
-	case "$v" in
-		=*|+*|-*|@*) printf "'%s" "$v" ;;
-		*) printf '%s' "$v" ;;
-	esac
-}
-printf '%s\t%s\t%s\t%s\t%s\t%s\n' \
-	"$ts" "$(clean "$1")" "$(clean "$2")" "$(clean "$3")" "$(clean "$4")" "$(clean "$5")" \
-	>> "$logfile"
+IFS= read -r first < "$logfile" || true
+[ "$first" = "$header" ] || fail "$logfile has other columns; start a new log beside it"
+[ -z "$(tail -c 1 -- "$logfile")" ] || printf '\n' >> "$logfile"
+printf '%s\n' "$row" >> "$logfile"

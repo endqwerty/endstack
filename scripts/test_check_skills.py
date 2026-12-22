@@ -81,5 +81,30 @@ class T(unittest.TestCase):
         self.assertTrue(any("description over 200" in s for s in cs.check(tree({"skills/x/SKILL.md": long}))))
 
 
+class FilesAndReadme(unittest.TestCase):
+    def test_a_script_needs_a_mention_and_a_test(self):
+        files = {"skills/x/SKILL.md": GOOD + "[r](scripts/run.py)\n", "skills/x/scripts/run.py": "", "skills/x/scripts/test_run.py": ""}
+        self.assertEqual(cs.check(tree(files)), [])
+        self.assertIn("scripts/run.py is never mentioned", " ".join(cs.check(tree({**files, "skills/x/SKILL.md": GOOD}))))
+        del files["skills/x/scripts/test_run.py"]
+        self.assertIn("scripts/run.py has no test; add scripts/test_run.py", " ".join(cs.check(tree(files))))
+
+    def test_an_unlinked_reference_is_a_problem_even_when_it_names_itself(self):
+        files = {"skills/x/SKILL.md": GOOD, "skills/x/references/a.md": "a.md\n"}
+        self.assertIn("references/a.md is never mentioned", " ".join(cs.check(tree(files))))
+
+    def test_readme_table_and_counts(self):
+        def problems(row="build, x (a note, here)", role=1, total=2):
+            return cs.check_readme(tree({
+                "skills/x/SKILL.md": GOOD, "skills/build/SKILL.md": GOOD,
+                "README.md": f"{role} role skills\n\n| Group | Skills |\n| --- | --- |\n| A | {row} |\n\n({total} skills)\n"}))
+        self.assertEqual(problems(), [])
+        self.assertIn("lacks x", problems("build")[0])
+        self.assertIn("lists gone", problems("build, x, gone")[0])
+        self.assertIn("lists x twice", problems("build, x, x")[0])
+        self.assertIn("says 9 where skills/ has 1", problems(role=9)[0])
+        self.assertIn("says 9 where skills/ has 2", problems(total=9)[0])
+
+
 if __name__ == "__main__":
     unittest.main()

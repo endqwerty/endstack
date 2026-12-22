@@ -108,14 +108,11 @@ private source repository; cached checks work offline.
 ## Checks
 
 ```sh
-python3 scripts/check-skills.py && python3 scripts/check-routing.py
-python3 -m unittest discover -s scripts -p 'test_*.py'
-python3 -m unittest discover -s skills/pr-watch/scripts
-python3 evals/check-evals.py
+python3 scripts/check.py
 ```
 
-A skill that bundles a script keeps its tests beside it in `scripts/`; add
-its `unittest discover` line here.
+It runs the linters and every test file it finds, and
+[CI](.github/workflows/check.yml) runs the same command on each pull request.
 
 ## License
 

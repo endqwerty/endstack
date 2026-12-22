@@ -7,6 +7,8 @@ description: "Remove AI writing patterns from prose while keeping its meaning an
 
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
+Run [check_prose.py](scripts/check_prose.py) on a doc, pull request text or commit message before it goes out. Replies have no such check, so its rules stay listed here.
+
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").

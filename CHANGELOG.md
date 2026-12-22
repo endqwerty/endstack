@@ -1,5 +1,18 @@
 # Change log
 
+## 2026-12-21 — Decidable rules move from skill prose into scripts
+
+- `ship` and `babysit` ask the new `ready_pr.py` whether a pull request may
+  land. `verify` compares patches with `same_patch.py`. `unslop` and
+  `technical-writing` run `check_prose.py`. The prose those replace is gone.
+- `show-me-your-work`: `log.sh` takes a run id and writes a `run` column, which
+  replaces the `start` row rules. It refuses a log with the old columns.
+- `scripts/check.py` runs every check and CI runs it on each pull request. New
+  checks cover unmentioned files, untested scripts, the README's skill table and
+  counts, and skills with no eval case. New cases: `docs-readme`, `decision-log`.
+- What stayed prose, and the evidence:
+  [docs/no-prose-own-skills.md](docs/no-prose-own-skills.md).
+
 ## 2026-12-21 — diagram-design plugin for figures
 
 - `plugins.json` pins `diagram-design@diagram-design` at `70eafe3`; homelab
