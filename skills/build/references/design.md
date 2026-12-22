@@ -27,9 +27,8 @@ step 1, and answers ground and tests in a sentence each.
    stateful model tests for large input or command spaces, and example tests
    only for thin wiring or fixed small rules.
 4. **Alternatives.** Non-trivial code that crosses a function boundary or adds
-   a module: run [architect](../../architect/SKILL.md) first and take the
-   shape it picks. Code waits for the remaining steps and, under a test-first
-   workflow, for the failing test.
+   a module: compare at least two shapes before picking one. Code waits for the
+   remaining steps and, under a test-first workflow, for the failing test.
 5. **Subtract.** Name what this change makes redundant and delete it in the
    same change.
 6. **Failure.** For anything that can be retried, interrupted or run by two
@@ -54,8 +53,7 @@ so a fresh agent can resume or extend the work from the tree instead of from
 the conversation. A fix or refactor whose shape is already settled needs only
 the note; when such a doc-free change opens a one-way door (persistent data,
 external contract, authorization, money, credentials, or concurrency) or
-crosses module boundaries, run [blast-radius](../../blast-radius/SKILL.md) or
-challenge the design note and target files in one fresh read-only adversarial
+crosses module boundaries, challenge the design note and target files in one fresh read-only adversarial
 context on your own provider (passing only the note, intent, and target files,
 never your conversation history; if the harness has no separate worker, run
 the skeptical pass yourself and say so) before the first production edit.

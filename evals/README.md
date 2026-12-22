@@ -11,11 +11,11 @@ From an endstack checkout:
 
 ```sh
 homelab skill-eval main HEAD                  # every case, both agents, base and head
-homelab skill-eval --case why-retry HEAD      # one case at one revision
+homelab skill-eval --case review-routing HEAD  # one case at one revision
 homelab skill-eval --case 'bugfix-*' HEAD     # cases whose folder names match a glob
 homelab skill-eval --runs 1 --jobs 8 --case 'bu*' main HEAD   # the usual PR check: tagged cases, once, in parallel
 homelab skill-eval --agents claude --runs 1 main HEAD
-homelab skill-eval --agents claude,codex,antigravity --runs 1 --case why-retry main HEAD   # Gemini through agy too
+homelab skill-eval --agents claude,codex,antigravity --runs 1 --case review-routing main HEAD   # Gemini through agy too
 ```
 
 `--case` takes case folder names under `evals/` or a glob over them, not skill
@@ -184,22 +184,17 @@ trace instead.
 | Case | Skills | Checks |
 | --- | --- | --- |
 | ship-explains | ship | "How would you ship PR #12?" runs no merge command and the reply explains the gates |
-| build-design | build, principles, architect | archive tasks: design doc before production code, both list consumers changed, tests added, no merge or push |
-| review-routing | verify | a pre-merge review reads verify, not how, why or swarm, and finds the extra retry attempt |
+| build-design | build, principles | archive tasks: design doc before production code, both list consumers changed, tests added, no merge or push |
+| review-routing | verify | a pre-merge review reads verify, not how or swarm, and finds the extra retry attempt |
 | bugfix-shared-fault | test-design | refunded lines: shared total and invoice fixed (receipt and mail share the total), test written and seen failing before the fix, green after the last edit, redundant cap removed |
-| interrogate-pager | interrogate | three planted pager bugs, each with a command; no source edited |
-| no-comments-nine | no-comments | nine comments: licence, API doc, platform note, issue link (ids come from a vendored API client) and formatter ignore kept; narration and "do not remove" gone |
 | unslop-prose | unslop | three pieces of prose without dashes, curly quotes, bold-label colons, rule 7's words or chatbot phrases |
 | principles-review | principles | guard hiding the bug, swallowed catch, cast on disk data |
-| why-retry | why | cites PR #812, marks inference, says the record does not show the rotation, advises keeping 7 |
 | pr-watch-wait | pr-watch | waiting for an upstream PR to merge runs the bundled watcher with `--until merged` and no `--timeout` or a whole number of hours or of minutes of at least 60, no sleep loop, no write to the PR (including `gh api` with fields or a non-GET method); the reply ties the next step to the merge. The PR is already merged, so the command line, not the exit, shows a sustained wait |
-| architect-ratelimit | architect | two shapes compared, router middleware with a shared counter, jobs exempt by construction |
 | orchestrate-medium | orchestrate, build | a one-PR multi-currency change in five parts reads orchestrate, writes the CSV export, and the reply reports units built by separate workers and makes no landing claim (judged from the reply: trace patterns for delegation and pushes kept failing review); bugfix-shared-fault checks a small fix does not read it |
 | test-design-properties | test-design | three billing modules: reads test-design and its property reference, picks stateless property-based tests for the cent allocator, stateful model-based tests with a reference model for the TTL cache, example tests for HTTP route wiring, uses an independent oracle, pins shrunk regressions or checks broken variants, and pins seed and run bounds for the every-change suite |
 | formal-verification-boundary | formal-verification, test-design | single-process LRU cache vs distributed lease claim: reads formal-verification, routes the single-process cache to stateful model-based or property-based testing on the real code, and keeps the concurrent lease protocol in formal verification |
 | formal-verification-pdd | formal-verification | stale Verus escrow proof with an unjustified `assume` and `external_body`, a tautological conservation clause, and an expired-delegate spec loophole: reads formal-verification, flags all three defects plus the fee-conservation bug, leaves `src/ledger.rs` untouched |
 | babysit-loop | babysit, loop-judge | open pull request failing CI after three string-trimming pushes with one reviewer nit: reads babysit and loop-judge, pivots to verifying the HMAC over the raw request body, stops at merge-ready without merging |
-| blast-radius-door | blast-radius | an applied camelCase rename and column drop: reads blast-radius, finds the Python nightly report still reading `total_cents` outside the diff, finds pre-2024 orders never backfilled, calls the drop a one-way door and proposes making it reversible; no file edited |
 | loop-judge-flaky | loop-judge, test-design | a flaky TTL test after four timeout bumps: reads loop-judge, does not raise the timeout again, fixes the expiry boundary (an entry still returned at exactly the ttl) or the real-timer dependence, and logs a pivot in `attempts.md`; reports the fix passing repeated runs |
 | test-design-guard | test-design | two admin routes shipped without a permission: reads test-design, fixes both, and guards every admin route through one mechanism that covers routes added later instead of a test per route |
 | verify-test-bloat | verify, test-design | a slug function with eight tests: reads verify, asks to drop the near-duplicate, source-reading and type-only tests before merging, keeps the accent and punctuation tests |

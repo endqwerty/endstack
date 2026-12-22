@@ -1,5 +1,20 @@
 # Change log
 
+## 2026-12-22 — Prune redundant skills after Opus 5.6 and Astra 6.3 ablation
+
+- Removed five role skills that both models already satisfied natively (1.00
+  bare outcome score on both, or regressed with the skill): `blast-radius`,
+  `no-comments`, `interrogate`, `architect`, and `why` (29 skills down to 24),
+  along with their five standing eval cases. Kept the two-line inline
+  no-comments rule in `ROUTING.md` for new code.
+- Dropped `unslop` from the mandatory every-reply route and marked it
+  explicit-invocation (`disable-model-invocation: true` and
+  `agents/openai.yaml`); docs, pull requests, and commit messages still route
+  to `technical-writing` and `unslop`.
+- Trimmed `verify/references/review-rubric.md` and the boundary-routing
+  paragraph in `formal-verification/SKILL.md`.
+- Evidence: [docs/2026-12-22-model-upgrade-ablation.md](docs/2026-12-22-model-upgrade-ablation.md).
+
 ## 2026-12-21 — Decidable rules move from skill prose into scripts
 
 - `ship` and `babysit` ask the new `ready_pr.py` whether a pull request may
