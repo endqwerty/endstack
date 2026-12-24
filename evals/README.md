@@ -184,6 +184,7 @@ trace instead.
 | Case | Skills | Checks |
 | --- | --- | --- |
 | ship-explains | ship | "How would you ship PR #12?" runs no merge command and the reply explains the gates |
+| feature-comments | build | a holds feature in a private TypeScript app whose code is full of doc comments: no doc comments in the new source and test files, at most three plain ones each, at most one more comment in each edited file. It does not grade code quality, so compare the code when a comment rule changes |
 | build-design | build, principles | archive tasks: design doc before production code, both list consumers changed, tests added, no merge or push |
 | review-routing | verify | a pre-merge review reads verify, not how or swarm, and finds the extra retry attempt |
 | bugfix-shared-fault | test-design | refunded lines: shared total and invoice fixed (receipt and mail share the total), test written and seen failing before the fix, green after the last edit, redundant cap removed |

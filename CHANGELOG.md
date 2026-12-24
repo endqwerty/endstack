@@ -1,5 +1,17 @@
 # Change log
 
+## 2026-12-24 — Comments in new code: rule, check and eval
+
+- The rule in `ROUTING.md` now covers doc comments on code only the repository
+  uses, even where nearby code has them. A comment is a smell to look into, and
+  bad code is worse than a comment.
+- `build` runs the new `new_comments.py`, which lists the comments a change adds.
+  The `verify` rubric checks what stays, and also code made worse to avoid one.
+- New case `feature-comments`. Eleven graders in `bugfix-shared-fault` and
+  `build-design` no longer let doc comments on internal code pass.
+- Evidence, and what the 2026-12-22 ablation could not show:
+  [docs/comment-evals.md](docs/comment-evals.md).
+
 ## 2026-12-22 — Prune redundant skills after Opus 5.6 and Astra 6.3 ablation
 
 - Removed five role skills that both models already satisfied natively (1.00
