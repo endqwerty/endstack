@@ -99,8 +99,9 @@ agent session.
 
 **In Antigravity** attach this repository in a local workspace or remote
 project. Antigravity reads [.agents/skills.json](.agents/skills.json) and
-discovers every skill in `skills/`. Claude Code, Codex, `npx skills add`, and
-`homelab sync` ignore that file.
+discovers the skills in `skills/`, excluding `orchestrate` and `swarm` so
+Antigravity uses its native orchestration and swarm. Claude Code, Codex,
+`npx skills add`, and `homelab sync` ignore that file.
 
 The [cookbook](docs/cookbook.md) lists `$build`/`/build` and the other entry
 points, update steps, prompts and stopping points.

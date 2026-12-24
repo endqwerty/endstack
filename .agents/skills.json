@@ -1,7 +1,8 @@
 {
   "entries": [
     {
-      "path": "skills"
+      "path": "skills",
+      "exclude": ["orchestrate", "swarm"]
     }
   ]
 }
