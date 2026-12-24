@@ -1,5 +1,13 @@
 # Change log
 
+## 2026-12-24 — Antigravity skill discovery manifest
+
+- Added [.agents/skills.json](.agents/skills.json) pointing to `skills`, so
+  Antigravity workspaces and Remote Agents discover every skill in `skills/`,
+  including `orchestrate`, when this repository is attached.
+- Documented the manifest under Install in [README.md](README.md). Claude Code,
+  Codex, `npx skills add`, and `homelab sync` ignore `.agents/skills.json`.
+
 ## 2026-12-24 — Comments in new code: rule, check and eval
 
 - The rule in `ROUTING.md` now covers doc comments on code only the repository

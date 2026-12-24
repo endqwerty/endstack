@@ -97,6 +97,11 @@ homelab sync already manages these names: both write the same directories.
 homelab's `skill-sources.json`. Run `homelab sync --check` and start a fresh
 agent session.
 
+**In Antigravity** attach this repository in a local workspace or remote
+project. Antigravity reads [.agents/skills.json](.agents/skills.json) and
+discovers every skill in `skills/`. Claude Code, Codex, `npx skills add`, and
+`homelab sync` ignore that file.
+
 The [cookbook](docs/cookbook.md) lists `$build`/`/build` and the other entry
 points, update steps, prompts and stopping points.
 [Distribution checks](docs/distribution-checks.md) record the tested surface
