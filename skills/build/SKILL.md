@@ -13,6 +13,12 @@ Own the change through a reviewable pull request, not through landing.
   [references/design.md](references/design.md), and do its steps; keep its
   note. Report each principle that changed a choice.
 - Implement the smallest complete change.
+- Run `scripts/new_comments.py <base>`, bundled here, before review and settle
+  what it lists. A comment is a smell: look at the code under it first. Drop one
+  that repeats the code, or that a simple rename, type or simplification
+  replaces. Bad code is worse than a comment: when the fix would be longer,
+  indirect or awkwardly named, `--keep` the comment and say why in the pull
+  request.
 - Use [verify](../verify/SKILL.md) for independent review.
 - Prepare a non-draft pull request that follows the project's template and
   your pull request rules: each choice made for the user and how to reverse

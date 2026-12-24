@@ -27,3 +27,8 @@ check outputs. Exclude the author's reasoning and desired verdict.
   [reader-load](../../principles/references/minimize-reader-load.md): name the
   existing guarantee before removing validation, the reachable unvalidated path
   before adding it, and the concrete benefit before requesting a helper.
+- **Comments.** Run [new_comments.py](../../build/scripts/new_comments.py)
+  `<base>`. A listed comment is a should only when it repeats the code or you
+  can name a simple rename or type that replaces it. Code made longer, indirect
+  or awkwardly named to avoid a comment is a should, and so is a deleted comment
+  whose fact the code does not show.

@@ -1,5 +1,10 @@
 # Model-upgrade ablation (2026-12-22)
 
+> **Corrected 2026-12-24.** The `no-comments-nine` row says nothing about comments
+> in new code: the case only cleaned up existing ones. The standing coding cases
+> let doc comments pass, and the 0.80 against 1.00 eval cited below was not kept.
+> See [comment-evals.md](comment-evals.md).
+
 ## Why
 
 Claude daily-driver work moved to Opus 5.6 and Codex moved to Astra 6.3.

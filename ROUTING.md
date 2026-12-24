@@ -27,9 +27,12 @@ opt-out. Reviewing and checking safety are tasks, however short.
 - Building or restyling a web page or web app UI: `gemini-frontend-design`.
 - Adding, keeping, moving or deleting a test, a bug fix with a cheap local
   test, or a failing or regression test asked for: `test-design`.
-- Writing code: no comments, except license headers, public API docs, formatter
-  or style-only lint directives, and one line naming a constraint you can't
-  change; reasoning goes in the commit or PR.
+- Writing code: no comments by default, and no doc comments on code only this
+  repository uses, even where nearby code has them. A comment is a smell: first
+  see if simpler code, a name or a type says it. Bad code is worse than a comment,
+  so when that would make the code worse, keep one line. Always fine: license
+  headers, docs on an API published to other repositories, formatter or style-only
+  lint directives. Other reasoning goes in the commit or PR.
 - Competing attempts at one artifact: `arena`.
 - A timing or performance number to report, compare or limit:
   `benchmark-checklist`.
