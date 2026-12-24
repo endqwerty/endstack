@@ -27,11 +27,12 @@ opt-out. Reviewing and checking safety are tasks, however short.
 - Building or restyling a web page or web app UI: `gemini-frontend-design`.
 - Adding, keeping, moving or deleting a test, a bug fix with a cheap local
   test, or a failing or regression test asked for: `test-design`.
-- Writing code: no comments, and no doc comments on code only this repository
-  uses, even where nearby code has them; clear names and types say it. Never make
-  code worse to avoid a comment: keep one line for what simple code cannot say.
-  Also fine: license headers, docs on an API published to other repositories,
-  formatter or style-only lint directives. Other reasoning goes in the commit or PR.
+- Writing code: a comment, doc comments on code only this repository uses
+  included, is a smell, even where nearby code has them. First see if simpler
+  code, a name or a type says it. Never make code worse to avoid one: then keep
+  one line. Always fine: license headers, docs on an API published to other
+  repositories, formatter or style-only lint directives. Other reasoning goes in
+  the commit or PR.
 - Competing attempts at one artifact: `arena`.
 - A timing or performance number to report, compare or limit:
   `benchmark-checklist`.
