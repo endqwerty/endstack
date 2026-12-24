@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '/\*|(?<!:)//'
+pattern: '^(?:[\s\S]*?(?:/\*|(?<!:)//)){4}'
 match: not_contains
 target:
   source: file

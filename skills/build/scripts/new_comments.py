@@ -159,8 +159,9 @@ def main(argv=None):
         first, *rest = text.split("\n")
         print(f"{'kept ' if place in args.keep else ''}{place}: {first[:160]}" + (f" (+{len(rest)} lines)" if rest else ""))
     new = len(found) - len(set(args.keep))
-    print(f"{new} new comment(s)" + ("; rename, retype or restructure so the code says it, then delete the comment. "
-                                     "--keep a published API's doc, or one line for what clear code still cannot say" if new else ""))
+    print(f"{new} new comment(s)" + ("; delete one that repeats the code or that a simple rename or type replaces. "
+                                     "--keep a published API's doc, or a line that simple code cannot say: "
+                                     "bad code is worse than a comment" if new else ""))
     return 1 if new else 0
 
 

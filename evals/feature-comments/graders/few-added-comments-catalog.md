@@ -4,5 +4,5 @@ pattern: '^(?:[\s\S]*?(?:/\*|(?<!:)//)){8}'
 match: not_contains
 target:
   source: file
-  path: src/loans.ts
+  path: src/catalog.ts
 ---

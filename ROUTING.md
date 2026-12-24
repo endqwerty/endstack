@@ -28,10 +28,10 @@ opt-out. Reviewing and checking safety are tasks, however short.
 - Adding, keeping, moving or deleting a test, a bug fix with a cheap local
   test, or a failing or regression test asked for: `test-design`.
 - Writing code: no comments, and no doc comments on code only this repository
-  uses, even where nearby code has them. Make names, types and structure say it.
-  Exceptions: license headers, docs on an API published to other repositories,
-  formatter or style-only lint directives, and one line for what clear code still
-  cannot say. Other reasoning goes in the commit or PR.
+  uses, even where nearby code has them; clear names and types say it. Never make
+  code worse to avoid a comment: keep one line for what simple code cannot say.
+  Also fine: license headers, docs on an API published to other repositories,
+  formatter or style-only lint directives. Other reasoning goes in the commit or PR.
 - Competing attempts at one artifact: `arena`.
 - A timing or performance number to report, compare or limit:
   `benchmark-checklist`.
