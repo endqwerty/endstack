@@ -2,9 +2,10 @@
 
 ## 2026-12-24 — Antigravity skill discovery manifest
 
-- Added [.agents/skills.json](.agents/skills.json) pointing to `skills`, so
-  Antigravity workspaces and Remote Agents discover every skill in `skills/`,
-  including `orchestrate`, when this repository is attached.
+- Added [.agents/skills.json](.agents/skills.json) pointing to `skills` so
+  Antigravity workspaces and Remote Agents discover the skills in `skills/`.
+  It excludes `orchestrate` and `swarm` so Antigravity uses its native
+  orchestration and swarm.
 - Documented the manifest under Install in [README.md](README.md). Claude Code,
   Codex, `npx skills add`, and `homelab sync` ignore `.agents/skills.json`.
 
