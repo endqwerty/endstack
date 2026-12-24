@@ -6,7 +6,7 @@
 <base> is the branch the change merges into. Compares the working tree, uncommitted and
 untracked files included, with the commit the change starts from. A comment that was reworded
 in place or moved from another file is not new. License headers and formatter, linter and
-compiler directives pass. `--keep` accepts one listed comment and prints it as kept, for the
+build directives pass. Type-check suppressions are listed. `--keep` accepts one listed comment and prints it as kept, for the
 pull request to justify.
 
 Reads C-like languages, Python and shell. It does not see Python docstrings.
@@ -33,12 +33,14 @@ DIRECTIVE = re.compile(
     r"|pylint:|shellcheck\s|-\*-)")
 STRINGS = r'"""[\s\S]*?"""|"(?:\\[\s\S]|[^"\\\n])*"?'
 BLOCK = r"(?P<comment>(?<!:)//[^\n]*|/\*[\s\S]*?(?:\*/|\Z))"
-REGEX = r"(?:(?<=[(,=:\[!&|?{};>+\n])|(?<=return))[ \t]*/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\[\n])+/"
+REGEX = r"(?:(?<=[(,=:\[!&|?{};>+\n])|(?<=return))[ \t]*/(?![/*>])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\[\n])+/"
 TOKENS = {
-    "script": re.compile(rf"{STRINGS}|'(?:\\[\s\S]|[^'\\\n])*'?|`(?:\\[\s\S]|[^`\\])*`?|{REGEX}|{BLOCK}"),
-    "c": re.compile(rf"{STRINGS}|'(?:\\[^\n]{{1,9}}?|[^'\\\n])'|{BLOCK}"),
-    "shell": re.compile(r"\\[\s\S]|\"(?:\\[\s\S]|[^\"\\])*\"?|'[^']*'?|(?P<comment>(?:(?<=\s)|(?<![\s\S]))#[^\n]*)"),
+    "script": re.compile(rf"{STRINGS}|'(?:\\[\s\S]|[^'\\\n])*'?|{REGEX}|{BLOCK}|[`{{}}]"),
+    "c": re.compile(rf"{STRINGS}|'(?:\\[^\n]{{1,9}}?|[^'\\\n])'|`[^`]*`|{BLOCK}"),
+    "shell": re.compile(r"\\[\s\S]|\"(?:\\[\s\S]|[^\"\\])*\"?|\$'(?:\\[\s\S]|[^'\\])*'?|'[^']*'?|(?P<comment>(?:(?<=\s)|(?<![\s\S]))#[^\n]*)"),
 }
+TEMPLATE_TEXT = re.compile(r"(?:\\[\s\S]|\$(?!\{)|[^`$\\])*(?:`|\$\{|\Z)")
+HEREDOC = re.compile(r"((?<!<)<<-?[ \t]*\\?([\"']?)([A-Za-z_]\w*)\2[^\n]*\n)([\s\S]*?)(?=^[ \t]*\3[ \t]*$)", re.M)
 Comment = collections.namedtuple("Comment", "line text")
 
 
@@ -53,6 +55,23 @@ def git(*args):
     return done.stdout.decode(errors="replace")
 
 
+def script_comments(text):
+    """Comments outside template text; code inside `${ }` counts, however deep it nests."""
+    found, open_braces, at = [], [], 0
+    while token := TOKENS["script"].search(text, at):
+        at = token.end()
+        if token["comment"]:
+            found.append((token.start(), token["comment"]))
+        elif token[0] == "{":
+            open_braces.append("{")
+        elif token[0] == "`" or token[0] == "}" and open_braces and open_braces.pop() == "${":
+            template = TEMPLATE_TEXT.match(text, at)
+            at = template.end()
+            if template[0].endswith("${"):
+                open_braces.append("${")
+    return found
+
+
 def raw_comments(path, text):
     """(offset, comment) for every comment in `text`, in order."""
     extension = os.path.splitext(path)[1]
@@ -65,7 +84,11 @@ def raw_comments(path, text):
                     for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
         except (tokenize.TokenError, SyntaxError) as error:
             raise CannotTell(f"{path} does not parse: {error}") from error
-    kind = "script" if extension in SCRIPT else "c" if extension in C_LIKE else "shell"
+    if extension in SCRIPT:
+        return script_comments(text)
+    kind = "c" if extension in C_LIKE else "shell"
+    if kind == "shell":
+        text = HEREDOC.sub(lambda m: m[1] + re.sub(r"[^\n]", " ", m[4]), text)
     return [(m.start(), m["comment"]) for m in TOKENS[kind].finditer(text) if m["comment"]]
 
 
@@ -148,7 +171,10 @@ def main(argv=None):
     parser.add_argument("--keep", action="append", default=[], metavar="PATH:LINE")
     args = parser.parse_args(argv)
     try:
-        found = {f"{path}:{comment.line}": comment.text for path, comment in new_comments(args.base)}
+        found = {}
+        for path, comment in new_comments(args.base):
+            place = f"{path}:{comment.line}"
+            found[place] = f"{found[place]}  {comment.text}" if place in found else comment.text
         stray = sorted(set(args.keep) - set(found))
         if stray:
             raise CannotTell(f"--keep {stray[0]}: no new comment starts there")

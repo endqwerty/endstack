@@ -34,6 +34,18 @@ class Reading(unittest.TestCase):
         ):
             self.assertEqual(texts(path, text), want, path)
 
+    def test_comments_after_text_with_odd_quotes_are_found(self):
+        for path, text, want in (
+            ("a.sh", "usage() { cat <<'EOF'\nThe platform's core.\n# text\nEOF\n}\n# Lost.\nmain() { x; }\n", ["# Lost."]),
+            ("a.sh", "cat <<-END | grep a # why\n\tdon't\n\tEND\nx <<< \"$y\" # here\n", ["# why", "# here"]),
+            ("a.ts", "const c = `x ${f(`\\`one`)}`;\n/** lost doc */\nexport function q() {}\n", ["/** lost doc */"]),
+            ("a.ts", "const c = `${{ a: `}` }.a} // no`; // yes\n", ["// yes"]),
+            ("a.ts", "const c = `${a /* inside */}`;\n", ["/* inside */"]),
+            ("a.tsx", "<A b={c} />; // note\n", ["// note"]),
+            ("a.go", "const a = `api/*`\n// after\n", ["// after"]),
+        ):
+            self.assertEqual(texts(path, text), want, text)
+
     def test_headers_and_directives_pass(self):
         for path, text in (
             ("a.ts", "// Copyright 2026 Acme.\n// All rights reserved.\n// prettier-ignore\nconst a = 1; // eslint-disable-line\n"),
@@ -112,6 +124,12 @@ class Changes(unittest.TestCase):
         self.assertIn("1 new comment(s)", out)
         self.assertEqual(self.run_it("--keep", "b.ts:1", "--keep", "b.ts:4")[0], 0)
         self.assertEqual(self.run_it("--keep", "b.ts:2")[0], 2)
+
+    def test_two_comments_on_one_line_are_both_listed(self):
+        self.write("b.ts", "f(a, /* force */ true); // why\n")
+        out = self.run_it()[1]
+        self.assertIn("/* force */", out)
+        self.assertIn("// why", out)
 
     def test_it_cannot_tell_without_the_base(self):
         with contextlib.redirect_stderr(io.StringIO()):

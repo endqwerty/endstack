@@ -7,8 +7,9 @@ removed. The ablation behind that removal could not have shown it. Its case,
 `no-comments-nine`, asked for a cleanup of existing comments and ran once per arm.
 
 Real code agreed with him. In mainworthy, comments grew from 5.4% of the added
-TypeScript lines to 8.1% between 2026-12-08 and 2026-12-24. The rise began with the
-move to Opus 5.6, before the skill was removed. Most were doc comments on
+TypeScript lines to 8.1% between 2026-12-08 and 2026-12-24. The share was
+already rising before the move to Opus 5.6 and before the skill was removed, so
+neither is shown to be the cause. Most were doc comments on
 internal code. The rule allowed "public API docs", and eleven graders in
 `bugfix-shared-fault` and `build-design` let the same thing pass.
 
@@ -54,8 +55,13 @@ the arms hidden. The table gives means out of 10 for three runs each.
 One run moves a mean by up to a point, so this shows no clear loss of quality
 from dropping comments. It cannot rule out a small one.
 
+On the two older coding cases, the final wording scored 0.88
+(`bugfix-shared-fault`) and 0.86 (`build-design`) over three Claude runs. Every
+comment grader passed. The misses were in other graders, with no base run to compare.
+
 ## Limits
 
+- The "No rule" revision was a temporary commit: `dd65d6a` without the rule.
 - One case, one language, three runs. The small differences between the new
   wordings are noise.
 - The script's effect on Claude is unmeasured. Codex ran it in all three runs of
