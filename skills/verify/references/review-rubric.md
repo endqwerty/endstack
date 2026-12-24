@@ -27,3 +27,7 @@ check outputs. Exclude the author's reasoning and desired verdict.
   [reader-load](../../principles/references/minimize-reader-load.md): name the
   existing guarantee before removing validation, the reachable unvalidated path
   before adding it, and the concrete benefit before requesting a helper.
+- **Comments.** Run [new_comments.py](../../build/scripts/new_comments.py)
+  `<base>`. A listed comment the pull request does not justify is a should: name
+  the rename, type or extraction that replaces it. So is a deleted comment whose
+  fact the code does not show.
