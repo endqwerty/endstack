@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-25 — Codex Cloud
+
+- Added a repeatable setup script for Endstack skills and workspace routing.
+
 ## 2026-12-24 — Antigravity rules and remote plugin installer
 
 - Added [GEMINI.md](GEMINI.md) with the portable Antigravity rules and model
