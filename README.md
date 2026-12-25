@@ -97,6 +97,16 @@ homelab sync already manages these names: both write the same directories.
 homelab's `skill-sources.json`. Run `homelab sync --check` and start a fresh
 agent session.
 
+**In Codex Cloud** check out Endstack at `/workspace/endstack` and append this
+to the environment setup script after checkout.
+
+```sh
+cd /workspace && sh /workspace/endstack/scripts/setup-cloud.sh
+```
+
+The [installer](docs/design/codex-cloud.md) links skills and adds routing in
+the working directory. Apply in setup and save for future chats.
+
 **In Antigravity** attach this repository in a local workspace or remote
 project. Antigravity loads [GEMINI.md](GEMINI.md) for portable rules and
 inlines [ROUTING.md](ROUTING.md). It reads
