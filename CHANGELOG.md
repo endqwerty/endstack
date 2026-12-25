@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-12-24 — Antigravity rules and remote plugin installer
+
+- Added [GEMINI.md](GEMINI.md) with the portable Antigravity rules and model
+  routing, inlining [ROUTING.md](ROUTING.md) through `@[Skill routing](ROUTING.md)`.
+- Added [.agents/environment.json](.agents/environment.json) and
+  [scripts/install-plugins.py](scripts/install-plugins.py) with unit tests.
+  The installer clones the pinned plugins from [plugins.json](plugins.json)
+  into gitignored `.agents/vendor/` and links their skills and subagents into
+  `.agents/skills/` and `.agents/agents/`.
+- Updated the Antigravity install section in [README.md](README.md).
+
 ## 2026-12-24 — Antigravity skill discovery manifest
 
 - Added [.agents/skills.json](.agents/skills.json) pointing to `skills` so

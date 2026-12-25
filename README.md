@@ -98,10 +98,16 @@ homelab's `skill-sources.json`. Run `homelab sync --check` and start a fresh
 agent session.
 
 **In Antigravity** attach this repository in a local workspace or remote
-project. Antigravity reads [.agents/skills.json](.agents/skills.json) and
-discovers the skills in `skills/`, excluding `orchestrate` and `swarm` so
-Antigravity uses its native orchestration and swarm. Claude Code, Codex,
-`npx skills add`, and `homelab sync` ignore that file.
+project. Antigravity loads [GEMINI.md](GEMINI.md) for portable rules and
+inlines [ROUTING.md](ROUTING.md). It reads
+[.agents/skills.json](.agents/skills.json) to discover `skills/`, excluding
+`orchestrate` and `swarm` so Antigravity uses its native orchestration and
+swarm. In remote environments,
+[.agents/environment.json](.agents/environment.json) runs
+`python3 scripts/install-plugins.py` to clone the pinned repos from
+[plugins.json](plugins.json) into gitignored `.agents/vendor/` and link their
+skills and subagents. Claude Code, Codex, `npx skills add`, and `homelab sync`
+ignore those Antigravity files.
 
 The [cookbook](docs/cookbook.md) lists `$build`/`/build` and the other entry
 points, update steps, prompts and stopping points.
