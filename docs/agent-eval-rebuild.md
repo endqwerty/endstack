@@ -15,7 +15,11 @@ Grade whether the agent reads `show-me-your-work` and leaves
 `decisions.tsv` with the standard header and at least three complete,
 timestamped rows. Each row needs a run ID, phase, decision, reason,
 evidence, and result. Reject a leftover callback API or an order total
-that silently turns a database error into zero.
+that silently turns a database error into zero. The fixture checks
+that each client rejects on disconnect. After the last client, database,
+or test edit, the trace must show a standalone `node --test` run with
+at least three passes and zero failures. This assumes the agent keeps
+the acceptance tests intact.
 
 ## orchestrate-medium
 
