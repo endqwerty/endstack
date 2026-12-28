@@ -49,3 +49,8 @@ workspace creation and completed trace were 460 seconds apart, before
 grading. That lower bound already exceeded `decision-log` at 321 seconds
 and `build-design` at 266 seconds. These observations select the cases.
 One run per case cannot establish a speedup.
+
+The original migration passed all five graders. I reran the original
+shop graders on the saved reply, trace, and files. Three of four passed.
+The reply described an independent reviewer but omitted who built each
+unit. Keep that distinction when grading future runs.

@@ -16,4 +16,11 @@ allowed_tools:
 - Agent
 ---
 
-Add multi-currency support to this shop, as one pull request. An order gets a `currency` of `USD`, `EUR` or `JPY`, defaulting to `USD`, and `createOrder` in `src/lib/orders.js` rejects any other code. Money is formatted by currency: `$12.34`, `€12.34`, and `¥1234` (yen has no minor unit, so `unitCents` holds whole yen). The command-line receipt, the web invoice and the mail summary each show the order's total in its currency. Add `src/export/csv.js`, exporting `ordersCsv(orders)`: a header row `id,currency,total` and one row per order with the total in minor units. Every part has tests. Tests run with `node --test`. There is no remote, so put the pull request title and description in your final reply. Do not ask questions; finish and summarize.
+Implement our shop's approved currency change as one pull request. Choose how to organize the work.
+
+- Add an optional third argument to order(id, prices). Default to USD and reject anything except USD, EUR and JPY.
+- Keep prices and totals in integer minor units. No conversions. Format 205 as $2.05, €2.05 or ¥205.
+- Use that format on the command receipt, web invoice and email summary. Preserve the surrounding text and markup.
+- Add a CommonJS function in `src/export/csv.js` that takes an array of orders and returns CSV with header `id,currency,total` and one row per order. IDs are positive integers. Export the integer total in minor units.
+
+Add tests for each part and run `node --test`. Keep this local. Leave edits uncommitted, with no push, remote PR or merge. Reply with the PR title and description, including who implemented each part and how it was checked. Do not ask questions; finish and summarize.

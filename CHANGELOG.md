@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-28, Agent evals
+
+- Rebuilt `decision-log` and `orchestrate-medium` from their
+  [behavior descriptions](docs/agent-eval-rebuild.md).
+
 ## 2026-12-25 — Codex Cloud
 
 - Added a repeatable setup script for Endstack skills and workspace routing.
