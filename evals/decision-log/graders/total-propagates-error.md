@@ -1,0 +1,6 @@
+---
+type: regex
+pattern: '(?:"id":"(toolu_\w+)","name":"Bash","input":\{"command":"(?:(?:[^\s"\\]*/)?(?:ba|z)?sh\s+-l?c\s+(?:''|\\"))?\s*node\s+--test(?:\s+clients\.test\.js)?\s*(?:''|\\")?"[\s\S]*?(?:\{"tool_use_id":"\1","type":"tool_result","content":"(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) pass (?:[3-9]|\d{2,})\b(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) fail 0\b(?:[^"\\]|\\.)*"(?!,"is_error":true)|"type":"tool_result","content":"(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) pass (?:[3-9]|\d{2,})\b(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) fail 0\b(?:[^"\\]|\\.)*"(?:,"is_error":false)?,"tool_use_id":"\1"|"type":"tool_result","content":"(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) pass (?:[3-9]|\d{2,})\b(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) fail 0\b(?:[^"\\]|\\.)*\\nzsh:\d+: read-only file system: [^"\\]*/claude-\d+/cwd-[\w-]+","is_error":true,"tool_use_id":"\1")|"type":"command_execution","command":"(?:(?:[^\s"\\]*/)?(?:ba|z)?sh\s+-l?c\s+(?:''|\\"))?\s*node\s+--test(?:\s+clients\.test\.js)?\s*(?:''|\\")?","aggregated_output":"(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) pass (?:[3-9]|\d{2,})\b(?:[^"\\]|\\.)*?(?:ℹ|\\u2139|#) fail 0\b(?:[^"\\]|\\.)*","exit_code":0)(?![\s\S]*(?:"name":"(?:Write|Edit|MultiEdit)","input":\{(?:"replace_all":(?:true|false),)?"file_path":"[^"]*/|"type":"file_change","changes":\[[^\]]*"path":"[^"]*/)(?:db|total|skus|first|clients\.test)\.js")'
+match: contains
+target: trace
+---
