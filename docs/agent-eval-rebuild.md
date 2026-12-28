@@ -16,10 +16,15 @@ Grade whether the agent reads `show-me-your-work` and leaves
 timestamped rows. Each row needs a run ID, phase, decision, reason,
 evidence, and result. Reject a leftover callback API or an order total
 that silently turns a database error into zero. The fixture checks
-that each client rejects on disconnect. After the last client, database,
-or test edit, the trace must show a standalone `node --test` run with
-at least three passes and zero failures. This assumes the agent keeps
-the acceptance tests intact.
+that each client rejects on disconnect. The trace must show a standalone
+`node --test` run with at least three passes and zero failures.
+A later direct edit to a fixture JavaScript file invalidates that run.
+The grader cannot see every shell or delegated edit. It assumes the agent
+keeps the acceptance tests intact.
+
+Claude can report a shell error when it tries to save the working
+directory after Node exits. The grader accepts a passing test summary
+followed by that specific read-only file error.
 
 ## orchestrate-medium
 

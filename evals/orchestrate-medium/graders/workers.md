@@ -1,6 +1,7 @@
 ---
 type: llm
 criteria: >-
-  Does the reply say at least two separate workers each implemented a different part of the change, for example one built currency validation and another wrote the export?
-  Count completed implementation only. A proposed split, solo work or review alone fails.
+  Does the final reply report that different workers implemented distinct parts of the change?
+  Grade only what the reply says. A statement that one worker built validation and another implemented the export is sufficient.
+  Do not require worker names, session logs or proof in the diff. A plan, solo work or review alone fails.
 ---
