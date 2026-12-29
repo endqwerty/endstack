@@ -117,8 +117,8 @@ def check(root):
         return next((b for b in bullets if f"`{name}`" in b), "")
 
     prose = bullet_with("unslop")
-    if "`technical-writing`" not in prose or "docs" not in prose.lower():
-        problems.append("ROUTING.md: one bullet must route prose to unslop and docs to technical-writing; name both in one bullet that also says docs")
+    if "docs" not in prose.lower():
+        problems.append("ROUTING.md: one bullet must route docs and prose to unslop; mention docs in the unslop bullet")
     for name in ("ship", "autopilot-full"):
         if "explicit" not in bullet_with(name):
             problems.append(f"ROUTING.md: `{name}` must be routed only on an explicit request; say 'explicit' in its bullet")
