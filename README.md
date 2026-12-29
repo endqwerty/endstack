@@ -40,15 +40,17 @@ sees it ([evidence](docs/routing.md)).
 
 Design work uses Google's
 [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)
-plugin (`egm-brainstorm`, `egm-draft`, `egm-review`, `egm-lite` and the rest),
-not a copy in `skills/`. [plugins.json](plugins.json) pins it by commit;
-homelab installs it beside the skills. Moving the pin means checking the new
+plugin. Use `/egm` to start or resume a design, or invoke a stage directly
+with `egm-brainstorm`, `egm-draft` or `egm-review`.
+[plugins.json](plugins.json) pins the plugin by commit. Homelab installs it
+beside the skills. Moving the pin means checking the new
 revision as [docs/egm-plugin-trial.md](docs/egm-plugin-trial.md) did.
 
 Web UI work uses `gemini-frontend-design` from Google's
 [Gemini DemoLab](https://github.com/google-gemini/demolab) plugin, pinned the
-same way. The plugin also brings its `deep-research` skill, which ROUTING.md
-does not route but agents can still pick up on their own. Why and the eval: [docs/demolab-plugin.md](docs/demolab-plugin.md).
+same way. The plugin also includes `deep-research`, `nano-banana-parallax`
+and `research-visuals`. Only `gemini-frontend-design` has a rule in
+[ROUTING.md](ROUTING.md). See the [DemoLab evaluation](docs/demolab-plugin.md).
 
 Figures use [diagram-design](https://github.com/cathrynlavery/diagram-design),
 pinned the same way: static, branded HTML and SVG diagrams, and redraws of

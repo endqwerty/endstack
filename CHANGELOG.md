@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-12-29 Update three external plugins
+
+- EGM 0.2.0 adds `/egm` to start or resume a design and supports OpenSpec changes.
+- DemoLab 1.3.0 adds `nano-banana-parallax` and `research-visuals`.
+- Diagram Design 2.6.295 adds context maps and improves file handling during
+  import, validation and export.
+
 ## 2026-12-28 — Add `benchmark-checklist` standing eval and ablation
 
 - Added `evals/benchmark-checklist/` (deterministic graders, no LLM judge) and
