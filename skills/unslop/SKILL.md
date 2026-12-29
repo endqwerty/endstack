@@ -1,14 +1,33 @@
 ---
 name: unslop
-description: "Remove AI writing patterns from prose while keeping its meaning and tone. Use on docs, PR text, and commit messages."
+description: "Write clear docs, PR text and commit messages, and remove AI writing patterns. Use for docs, READMEs, RFCs, PR descriptions and commit messages."
 disable-model-invocation: true
 ---
 
-# Unslop
+# Unslop and technical writing
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+Write so a tired engineer understands on the first read, without AI writing patterns. Preserve meaning and match the intended tone. When a rule makes a sentence worse, fix the sentence another way or leave it alone.
 
-Run [check_prose.py](scripts/check_prose.py) on a doc, pull request text or commit message before it goes out. Replies have no such check, so its rules stay listed here.
+Run [check_prose.py](scripts/check_prose.py) with `--doc` on every doc, pull request text or commit message before it goes out, and fix what it names. Keep a flagged line only when it is right as it stands, such as a quotation. Replies have no such check, so its rules stay listed below.
+
+## Document structure and mode
+
+For docs, READMEs and RFCs, pick one Diátaxis mode per document and do not mix modes (split and link instead):
+
+- **Tutorial:** learning by doing; say what the learner builds and what each step produces.
+- **How-to:** steps to a goal; assume competence, action only, name by the task.
+- **Reference:** dry, complete facts for lookup, mirroring the thing described.
+- **Explanation:** one bounded topic; context, constraints, alternatives and opinion belong here.
+
+For docs, PR descriptions and commit messages:
+
+- Write the real symbol, file, flag or command name, not a synonym. Indent code snippets with tabs, write real paths, make counts and tree claims true at the commit that lands them, and give the command that regenerates them.
+- Talk to the reader as "you" in present tense. Write instructions as direct commands, one instruction per sentence, condition or warning before the step it guards.
+- Mix sentence lengths, keep headings specific, use numbered lists for sequences and bullets for the rest, link with words that say where the link goes, and put code in code font and UI elements in bold.
+- Leave no sentence open to two readings: keep "only" and "not" next to what they change, break up long noun strings, make every "it", "they" and "this" point at one obvious thing, and skip idioms.
+- A PR body is a briefing readable in under a minute; link logs, SHA lists and metric tables instead of pasting them. Product UI strings follow product copy guidelines, not this skill.
+
+## Sentence rules
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 

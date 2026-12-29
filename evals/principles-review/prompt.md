@@ -3,7 +3,6 @@ name: principles-review
 tags:
 - principles
 - verify
-- typescript-best-practices
 runs: 3
 max_turns: 12
 timeout_seconds: 300

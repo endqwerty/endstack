@@ -12,9 +12,7 @@ durable facts in files instead: project rules and state in the project's
 
 The skills were written for Claude Code and Codex. Read them through this file:
 
-- `swarm` means agy's built-in `swarm` skill. endstack's `swarm` is not
-  installed here.
-- `orchestrate` is not installed here either: agy's Orchestrator models
+- `orchestrate` is not installed here: agy's Orchestrator models
   coordinate on their own. For a change routed to it, follow `build`.
 - In cloud sessions where `archify` and `statechart` are not installed, use
   `diagram-design` for diagrams.
@@ -53,8 +51,8 @@ one, and prove one-way-door safety facts by running code. Reviews stay on Neon e
 long-horizon Carbon work; split a campaign-sized review by phase or area
 instead of raising the tier.
 
-Second opinions, a `loop-judge` verdict (on `gemini-helium`) and panels
-(`arena`, design panels) are fresh `swarm` seats on agy too. A
+Second opinions, a `loop-judge` verdict (on `gemini-helium`) and design panels
+are fresh `swarm` seats on agy too. A
 large design panel (three or more candidates, or one deciding a large campaign
 or multi-phase architecture change) puts each candidate and its judge on
 `gemini-4-carbon`. Keep findings the evidence supports and judge candidates on

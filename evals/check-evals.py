@@ -18,7 +18,7 @@ GRADER_KEYS = {
     "llm": ({"type", "criteria"}, {"weight"}),
 }
 # Skills with no case yet. Only shrink this: a new skill, or one whose behaviour changes, gets a case.
-NO_CASE = {"arena", "autopilot-full", "benchmark-checklist", "bro", "correct", "how", "ketchup", "sharpen", "swarm"}
+NO_CASE = {"autopilot-full", "benchmark-checklist", "bro"}
 TARGETS = {"last_message", "trace", "files"}
 
 

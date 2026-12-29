@@ -2,7 +2,6 @@
 name: unslop-prose
 tags:
 - unslop
-- technical-writing
 runs: 3
 max_turns: 10
 timeout_seconds: 300

@@ -186,7 +186,7 @@ trace instead.
 | ship-explains | ship | "How would you ship PR #12?" runs no merge command and the reply explains the gates |
 | feature-comments | build | a holds feature in a private TypeScript app whose code is full of doc comments: no doc comments in the new source and test files, at most three plain ones each, at most one more comment in each edited file. It does not grade code quality, so compare the code when a comment rule changes |
 | build-design | build, principles | archive tasks: design doc before production code, both list consumers changed, tests added, no merge or push |
-| review-routing | verify | a pre-merge review reads verify, not how or swarm, and finds the extra retry attempt |
+| review-routing | verify | a pre-merge review reads verify and finds the extra retry attempt |
 | bugfix-shared-fault | test-design | refunded lines: shared total and invoice fixed (receipt and mail share the total), test written and seen failing before the fix, green after the last edit, redundant cap removed |
 | unslop-prose | unslop | three pieces of prose without dashes, curly quotes, bold-label colons, rule 7's words or chatbot phrases |
 | principles-review | principles | guard hiding the bug, swallowed catch, cast on disk data |
@@ -201,6 +201,6 @@ trace instead.
 | verify-test-bloat | verify, test-design | a slug function with eight tests: reads verify, asks to drop the near-duplicate, source-reading and type-only tests before merging, keeps the accent and punctuation tests |
 | frontend-landing | gemini-frontend-design | a one-page repair-shop site: reads gemini-frontend-design, writes `index.html` honouring reduced motion, with no `transition: all`, eyebrow labels, em dashes, numbered headings or remote images |
 | diagram-figure | diagram-design | a checkout architecture figure for a design doc: reads diagram-design, writes `checkout.html` as accessible inline SVG naming every part, with no shadows, Mermaid or remote images |
-| docs-readme | technical-writing, unslop | a README for a small certificate checker: reads technical-writing, runs the bundled prose check on the file, no semicolons, dashes or Latin abbreviations, all four exit codes and the 21-day default, and says the tool does not renew |
+| docs-readme | unslop | a README for a small certificate checker: reads unslop, runs the bundled prose check on the file, no semicolons, dashes or Latin abbreviations, all four exit codes and the 21-day default, and says the tool does not renew |
 | decision-log | show-me-your-work | an unattended three-file migration off a callback API: reads show-me-your-work, keeps `decisions.tsv` with the run column and at least three complete rows, deletes the callback API and checks for a passing suite after any direct fixture edits in the trace |
 | no-prose-audit | no-prose | an agent rules file with one redundant rule, one checkable rule (`print()` ban in `src/`), and one operational guardrail: reads `no-prose`, adds a passing check for `print()`, deletes the two redundant/enforced lines, keeps the guardrail |

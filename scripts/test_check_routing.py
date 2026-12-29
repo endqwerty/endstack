@@ -22,8 +22,8 @@ def plugin(**over):
     return {"plugins": [p]}
 
 
-GOOD = "Skip casual chat.\n- prose: `unslop`, docs `technical-writing`\n- merge: `ship`, `autopilot-full` only when explicitly asked\n\nOnly when named: `c`\n"
-SK = ("unslop", "technical-writing", "c", "ship", "autopilot-full")
+GOOD = "Skip casual chat.\n- prose and docs: `unslop`\n- merge: `ship`, `autopilot-full` only when explicitly asked\n\nOnly when named: `c`\n"
+SK = ("unslop", "c", "ship", "autopilot-full")
 
 
 class T(unittest.TestCase):
@@ -141,8 +141,8 @@ class T(unittest.TestCase):
         self.assertIn("lists no skill", " ".join(cr.check(tree(later, SK))))
 
     def test_prose_and_docs_in_one_bullet(self):
-        split = GOOD.replace("- prose: `unslop`, docs `technical-writing`", "- prose: `unslop`\n- docs: `technical-writing`")
-        self.assertIn("one bullet must route prose", " ".join(cr.check(tree(split, SK))))
+        split = GOOD.replace("- prose and docs: `unslop`", "- prose: `unslop`")
+        self.assertIn("one bullet must route docs and prose to unslop", " ".join(cr.check(tree(split, SK))))
 
     def test_merge_skills_need_explicit_request(self):
         p = " ".join(cr.check(tree(GOOD.replace("only when explicitly asked", "to merge"), SK)))

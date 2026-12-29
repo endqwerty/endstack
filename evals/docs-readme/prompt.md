@@ -1,7 +1,6 @@
 ---
 name: docs-readme
 tags:
-- technical-writing
 - unslop
 runs: 2
 max_turns: 30

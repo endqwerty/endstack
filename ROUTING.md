@@ -14,16 +14,13 @@ opt-out. Reviewing and checking safety are tasks, however short.
 - A change of three or more verifiable units, or several pull requests:
   `orchestrate` coordinates fresh workers, landing only on an explicit request.
 - Waiting on any pull request: `pr-watch`.
-- Independent parts worth running at once: `swarm`.
-- Docs, README, RFC, PR text, commit messages: `technical-writing` and `unslop`.
-- The user asks how code works: `how`.
+- Docs, README, RFC, PR text, commit messages: `unslop`.
 - Design: `principles` for stateful or branchy logic or a design call;
   an intent-shaped feature: `egm-brainstorm`, `egm-draft`, `egm-review` (any
   design doc); agent rules: `egm-review-loop`; docs vs code: `egm-drift-report`;
   optional for a change: `egm-lite`. EGM keeps gates unless project rules say
   unattended: then answer halts and findings yourself, in stage order with
   fresh reviewers.
-- Editing .ts or .tsx: `typescript-best-practices`.
 - Building or restyling a web page or web app UI: `gemini-frontend-design`.
 - Adding, keeping, moving or deleting a test, a bug fix with a cheap local
   test, or a failing or regression test asked for: `test-design`.
@@ -33,16 +30,15 @@ opt-out. Reviewing and checking safety are tasks, however short.
   so when that would make the code worse, keep one line. Always fine: license
   headers, docs on an API published to other repositories, formatter or style-only
   lint directives. Other reasoning goes in the commit or PR.
-- Competing attempts at one artifact: `arena`.
 - A timing or performance number to report, compare or limit:
   `benchmark-checklist`.
 - Long, unattended or multi-phase work: `show-me-your-work`. A loop on one goal
   (retries, fix and rerun, hill climbs, review rounds): `loop-judge` from round three.
-- Corrected, a mistake recurs, or adding an agent rule: `correct`. Audit/prune
+- Corrected, a mistake recurs, adding an agent rule, or auditing/pruning
   agent prose into checks: `no-prose`.
 - Asked to prove or model-check a race, invariant or rare case, or code
   changed under a formal check since its sync commit: `formal-verification`.
 - Diagrams: `statechart` for checked-model states or a bug as a path;
   `archify` if explorable or code-backed; else `diagram-design`.
 
-Only when named: `bro`, `ketchup`, `sharpen`.
+Only when named: `bro`.

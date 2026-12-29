@@ -1,5 +1,19 @@
 # Change log
 
+## 2026-12-28 — Shrink catalog from 24 to 16 skills
+
+- Deleted five untested low-use or overlapping role skills (`how`, `ketchup`,
+  `sharpen`, `arena`, `swarm`) and removed their obsolete routing checks and
+  `review-routing` negative graders.
+- Moved `typescript-best-practices` out of the global endstack catalog into
+  homelab (`templates/skills/typescript-best-practices/`) for copying into
+  TypeScript repositories on demand.
+- Merged `technical-writing` into `unslop` (single writing skill backed by
+  `check_prose.py`) and folded `correct` into `no-prose/references/correct.md`.
+- Shrank `ROUTING.md` from 3,022 B to 2,780 B, updated `README.md`,
+  `GEMINI.md`, `.agents/skills.json`, `scripts/check-routing.py`, and shrank
+  `NO_CASE` in `evals/check-evals.py` from 9 to 3 skills.
+
 ## 2026-12-28, Agent evals
 
 - Rebuilt `decision-log` and `orchestrate-medium` from their

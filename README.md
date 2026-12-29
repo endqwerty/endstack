@@ -5,7 +5,7 @@
 Daniel Yang's agent stack: skills for Claude Code and Codex (through T3 Code),
 distilled from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
-**State: five core delivery skills plus 19 role skills.** Build, babysit, ship,
+**State: five core delivery skills plus 11 role skills.** Build, babysit, ship,
 autopilot-full and verify keep implementation, readiness and merge authority
 separate. Start with the [command cookbook](docs/cookbook.md) for the full
 catalog, copyable prompts, outputs and stopping points. Distribution uses a
@@ -26,14 +26,13 @@ carry no tool, model or harness names; see the [skills table](#skills) and
 | Group | Skills |
 | --- | --- |
 | Delivery (core, about 2 KB each) | build, babysit, ship, autopilot-full, verify |
-| Explain and think | how, correct, ketchup, sharpen |
-| Review and process | loop-judge, arena, swarm, orchestrate, show-me-your-work, benchmark-checklist, pr-watch, bro |
-| Writing and code | technical-writing, unslop, no-prose, typescript-best-practices, test-design, formal-verification |
+| Review and process | loop-judge, orchestrate, show-me-your-work, benchmark-checklist, pr-watch, bro |
+| Writing and code | unslop, no-prose, test-design, formal-verification |
 | Principles | principles (index; each principle is a reference read on demand) |
 
-All role skills are explicit-invocation (`/test-design`, `/arena`, ...), as in
+All role skills are explicit-invocation (`/test-design`, `/no-prose`, ...), as in
 pstack, so they add almost nothing to the catalog the agent sees every session.
-What replaces pstack's always-on router is [ROUTING.md](ROUTING.md), an index of about 2.6 KB
+What replaces pstack's always-on router is [ROUTING.md](ROUTING.md), an index of about 2.8 KB
 of when to use which skill, installed in the global rules so every turn
 sees it ([evidence](docs/routing.md)).
 
@@ -71,7 +70,7 @@ in its `AGENTS.md`.
 
 ## Install
 
-Only `skills/` is installable (24 skills); the plugins in `plugins.json` install separately
+Only `skills/` is installable (16 skills); the plugins in `plugins.json` install separately
 ([Dependencies](#dependencies)). Add `-s build -s verify ...` to take a subset.
 
 **With npx** (any machine; installs to Claude Code, Codex, Kiro and other agents):
@@ -111,8 +110,7 @@ the working directory. Apply in setup and save for future chats.
 project. Antigravity loads [GEMINI.md](GEMINI.md) for portable rules and
 inlines [ROUTING.md](ROUTING.md). It reads
 [.agents/skills.json](.agents/skills.json) to discover `skills/`, excluding
-`orchestrate` and `swarm` so Antigravity uses its native orchestration and
-swarm. In remote environments,
+`orchestrate` so Antigravity uses its native orchestration. In remote environments,
 [.agents/environment.json](.agents/environment.json) runs
 `python3 scripts/install-plugins.py` to clone the pinned repos from
 [plugins.json](plugins.json) into gitignored `.agents/vendor/` and link their

@@ -1,12 +1,14 @@
 ---
 name: no-prose
-description: Audit agent-facing prose, replace enforceable rules with code, types, lints, or tests, and prune surviving text by blinded ablation.
+description: Audit agent-facing prose, encode recurring mistakes or enforceable rules in code, types, lints, or tests, and prune surviving text by blinded ablation.
 disable-model-invocation: true
 ---
 
 # No prose
 
 Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
+
+When you were just corrected, a mistake recurs, you are about to add an agent rule, or you are mining a transcript for skill edits, follow [references/correct.md](references/correct.md).
 
 Scope defaults to the repository root, or to the directories and files the caller names.
 
