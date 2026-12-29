@@ -1,5 +1,15 @@
 # Change log
 
+## 2026-12-28 — Add `empirical-research` skill and project-setup templates
+
+- Added `skills/empirical-research/` (17 skills: 5 core, 12 role) to vet new
+  asks and ideas against a repository's local `design-principles`,
+  `project-goals`, and real empirical checks before building.
+- Added standing eval `evals/empirical-research/` and routed it in
+  `ROUTING.md` (2,899 B, under the 3,100 B cap).
+- Added repo-local `design-principles` and `project-goals` starter templates
+  and a setup guide in `homelab/templates/skills/`.
+
 ## 2026-12-28 — Shrink catalog from 24 to 16 skills
 
 - Deleted five untested low-use or overlapping role skills (`how`, `ketchup`,
