@@ -1,5 +1,14 @@
 # Change log
 
+## 2026-12-28 — Add `benchmark-checklist` standing eval and ablation
+
+- Added `evals/benchmark-checklist/` (deterministic graders, no LLM judge) and
+  removed `benchmark-checklist` from `NO_CASE` (leaving only `autopilot-full`
+  and `bro`).
+- Bare-vs-full Codex ablation (2 runs/arm) showed `benchmark-checklist` lifted
+  outcome scores from `0.75` (`5/6`, `4/6`) to `0.92` (`6/6`, `5/6`), catching
+  the missing limiter/end-to-end check on both runs (`2/2` vs `0/2` bare).
+
 ## 2026-12-28 — Add `empirical-research` skill and project-setup templates
 
 - Added `skills/empirical-research/` (17 skills: 5 core, 12 role) to vet new
