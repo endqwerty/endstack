@@ -15,6 +15,8 @@ opt-out. Reviewing and checking safety are tasks, however short.
   `orchestrate` coordinates fresh workers, landing only on an explicit request.
 - Waiting on any pull request: `pr-watch`.
 - Docs, README, RFC, PR text, commit messages: `unslop`.
+- Researching a new ask, feature or idea against project principles and goals
+  before building: `empirical-research`.
 - Design: `principles` for stateful or branchy logic or a design call;
   an intent-shaped feature: `egm-brainstorm`, `egm-draft`, `egm-review` (any
   design doc); agent rules: `egm-review-loop`; docs vs code: `egm-drift-report`;
